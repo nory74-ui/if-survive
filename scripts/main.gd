@@ -83,6 +83,7 @@ var _vignette_glow: Color = Color(0.0, 0.0, 0.0, 0.0)
 var _vignette_strength: float = 0.44
 var _banner_tween: Tween = null
 var _transition_tween: Tween = null
+var _bg_cg_fade_tween: Tween = null
 var _bgm_tween: Tween = null
 var _audio_cache: Dictionary = {}
 var _synth_wav_cache: Dictionary = {}
@@ -205,6 +206,21 @@ var _settings_hud_button: Button
 var _mute_hud_button: Button
 var _read_badge: Label
 var _shortcut_hint: Label
+var _bg_prev_rect: TextureRect
+var _ending_vbox: VBoxContainer
+var _ending_spacer: Control
+var _ending_bg_cg_rect: TextureRect
+var _ending_cg_frame: PanelContainer
+var _ending_cg_btn: Button
+var _ending_cg_rect: TextureRect
+var _ending_fullscreen_cg_btn: Button
+var _current_ending_data: Dictionary = {}
+var _cg_viewer_overlay: Control
+var _cg_viewer_rect: TextureRect
+var _cg_viewer_title_lbl: Label
+var _cg_viewer_sub_lbl: Label
+var _cg_viewer_close_btn: Button
+var _cg_viewer_return_focus: Control = null
 var _se_pool: Array[AudioStreamPlayer] = []
 var _se_pool_cursor: int = 0
 
@@ -236,6 +252,17 @@ func _exit_tree() -> void:
 	if _bgm_tween != null and _bgm_tween.is_valid():
 		_bgm_tween.kill()
 		_bgm_tween = null
+	if _bg_cg_fade_tween != null and _bg_cg_fade_tween.is_valid():
+		_bg_cg_fade_tween.kill()
+		_bg_cg_fade_tween = null
+	if _bg_prev_rect != null:
+		_bg_prev_rect.texture = null
+	if _ending_bg_cg_rect != null:
+		_ending_bg_cg_rect.texture = null
+	if _ending_cg_rect != null:
+		_ending_cg_rect.texture = null
+	if _cg_viewer_rect != null:
+		_cg_viewer_rect.texture = null
 	if _bgm_player != null:
 		_bgm_player.stop()
 		_bgm_player.stream = null
@@ -775,8 +802,193 @@ func _setup_qol_ui() -> void:
 	_shake_root.add_child(_qol_overlays)
 	_shake_root.move_child(_qol_overlays, _flash_overlay.get_index())
 
+	# 6. イベントCGクロスフェード層・終幕カード内CG・全画面CGビューア
+	_setup_ending_cg_ui()
+	_setup_cg_viewer_overlay()
+
 	_update_skip_button_visual()
 	_update_mute_button_visual()
+
+
+func _setup_ending_cg_ui() -> void:
+	var bg_layer := $ShakeRoot/GameScreen/BackgroundLayer as Control
+	if bg_layer != null:
+		_bg_prev_rect = TextureRect.new()
+		_bg_prev_rect.name = "BgPrevRect"
+		_bg_prev_rect.visible = false
+		_bg_prev_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_bg_prev_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_bg_prev_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_bg_prev_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		bg_layer.add_child(_bg_prev_rect)
+		bg_layer.move_child(_bg_prev_rect, _bg_texture_rect.get_index() + 1)
+
+	if _ending_card_overlay != null:
+		_ending_bg_cg_rect = TextureRect.new()
+		_ending_bg_cg_rect.name = "EndingBgCgRect"
+		_ending_bg_cg_rect.visible = false
+		_ending_bg_cg_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_ending_bg_cg_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_ending_bg_cg_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_ending_bg_cg_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		_ending_card_overlay.add_child(_ending_bg_cg_rect)
+		_ending_card_overlay.move_child(_ending_bg_cg_rect, 0)
+
+	_ending_vbox = _ending_num_label.get_parent() as VBoxContainer
+	_ending_spacer = _ending_vbox.get_node_or_null("EndingSpacer") as Control
+	var actions_row := _ending_gallery_btn.get_parent() as HBoxContainer
+
+	_ending_cg_frame = PanelContainer.new()
+	_ending_cg_frame.name = "EndingCgFrame"
+	_ending_cg_frame.visible = false
+	_ending_cg_frame.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var cg_sb := _make_box_style(Color(0.03, 0.03, 0.04, 1.0), COLOR_GOLD, 2, 4, 4)
+	_ending_cg_frame.add_theme_stylebox_override("panel", cg_sb)
+	_ending_vbox.add_child(_ending_cg_frame)
+	_ending_vbox.move_child(_ending_cg_frame, 0)
+
+	_ending_cg_btn = Button.new()
+	_ending_cg_btn.name = "EndingCgPreviewBtn"
+	_ending_cg_btn.custom_minimum_size = Vector2(640, 360)
+	_ending_cg_btn.flat = true
+	_ending_cg_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var empty_sb := StyleBoxEmpty.new()
+	var focus_sb := StyleBoxFlat.new()
+	focus_sb.bg_color = Color(0, 0, 0, 0)
+	focus_sb.border_color = Color("F2DF9F")
+	focus_sb.set_border_width_all(2)
+	_ending_cg_btn.add_theme_stylebox_override("normal", empty_sb)
+	_ending_cg_btn.add_theme_stylebox_override("hover", focus_sb)
+	_ending_cg_btn.add_theme_stylebox_override("focus", focus_sb)
+	_ending_cg_btn.add_theme_stylebox_override("pressed", focus_sb)
+	_ending_cg_btn.pressed.connect(func() -> void:
+		var tex := _ending_cg_rect.texture
+		if tex != null:
+			_play_ui_click()
+			_open_cg_viewer(tex, _current_ending_data, _ending_fullscreen_cg_btn)
+	)
+	_ending_cg_frame.add_child(_ending_cg_btn)
+
+	_ending_cg_rect = TextureRect.new()
+	_ending_cg_rect.name = "EndingCgRect"
+	_ending_cg_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_ending_cg_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ending_cg_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_ending_cg_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_ending_cg_btn.add_child(_ending_cg_rect)
+
+	var zoom_tag := Label.new()
+	zoom_tag.text = "クリックで全画面表示"
+	zoom_tag.anchor_left = 1.0
+	zoom_tag.anchor_top = 1.0
+	zoom_tag.anchor_right = 1.0
+	zoom_tag.anchor_bottom = 1.0
+	zoom_tag.offset_left = -210.0
+	zoom_tag.offset_top = -34.0
+	zoom_tag.offset_right = -10.0
+	zoom_tag.offset_bottom = -8.0
+	zoom_tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	zoom_tag.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	zoom_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	zoom_tag.add_theme_font_size_override("font_size", 16)
+	zoom_tag.add_theme_color_override("font_color", Color(0.96, 0.94, 0.90, 0.88))
+	zoom_tag.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.85))
+	zoom_tag.add_theme_constant_override("shadow_offset_x", 1)
+	zoom_tag.add_theme_constant_override("shadow_offset_y", 1)
+	_ending_cg_btn.add_child(zoom_tag)
+
+	if actions_row != null:
+		actions_row.add_theme_constant_override("separation", 24)
+		_ending_fullscreen_cg_btn = Button.new()
+		_ending_fullscreen_cg_btn.name = "EndingFullscreenCgBtn"
+		_ending_fullscreen_cg_btn.text = "CGを全画面で見る"
+		_ending_fullscreen_cg_btn.custom_minimum_size = Vector2(280, 68)
+		_ending_fullscreen_cg_btn.add_theme_font_size_override("font_size", 24)
+		_ending_fullscreen_cg_btn.visible = false
+		_ending_fullscreen_cg_btn.pressed.connect(func() -> void:
+			var tex := _ending_cg_rect.texture
+			if tex != null:
+				_play_ui_click()
+				_open_cg_viewer(tex, _current_ending_data, _ending_fullscreen_cg_btn)
+		)
+		actions_row.add_child(_ending_fullscreen_cg_btn)
+		actions_row.move_child(_ending_fullscreen_cg_btn, 0)
+		_ending_gallery_btn.custom_minimum_size = Vector2(280, 68)
+		_ending_title_btn.custom_minimum_size = Vector2(280, 68)
+
+
+func _setup_cg_viewer_overlay() -> void:
+	_cg_viewer_overlay = Control.new()
+	_cg_viewer_overlay.name = "CgViewerOverlay"
+	_cg_viewer_overlay.visible = false
+	_cg_viewer_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_shake_root.add_child(_cg_viewer_overlay)
+	_shake_root.move_child(_cg_viewer_overlay, _flash_overlay.get_index())
+
+	var bg := ColorRect.new()
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.color = Color(0.02, 0.02, 0.03, 0.96)
+	bg.gui_input.connect(func(event: InputEvent) -> void:
+		if _is_left_click_pressed(event):
+			_close_cg_viewer()
+	)
+	_cg_viewer_overlay.add_child(bg)
+
+	_cg_viewer_rect = TextureRect.new()
+	_cg_viewer_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_cg_viewer_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cg_viewer_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_cg_viewer_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_cg_viewer_overlay.add_child(_cg_viewer_rect)
+
+	var bar := PanelContainer.new()
+	bar.anchor_left = 0.0
+	bar.anchor_right = 1.0
+	bar.anchor_top = 1.0
+	bar.anchor_bottom = 1.0
+	bar.offset_left = 0.0
+	bar.offset_right = 0.0
+	bar.offset_top = -104.0
+	bar.offset_bottom = 0.0
+	var bar_sb := StyleBoxFlat.new()
+	bar_sb.bg_color = Color(0.035, 0.035, 0.048, 0.84)
+	bar_sb.border_color = Color(COLOR_GOLD.r, COLOR_GOLD.g, COLOR_GOLD.b, 0.65)
+	bar_sb.border_width_top = 1
+	bar_sb.content_margin_left = 44
+	bar_sb.content_margin_right = 44
+	bar_sb.content_margin_top = 14
+	bar_sb.content_margin_bottom = 14
+	bar.add_theme_stylebox_override("panel", bar_sb)
+	_cg_viewer_overlay.add_child(bar)
+
+	var hbox := HBoxContainer.new()
+	hbox.add_theme_constant_override("separation", 24)
+	bar.add_child(hbox)
+
+	var text_col := VBoxContainer.new()
+	text_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	text_col.add_theme_constant_override("separation", 4)
+	hbox.add_child(text_col)
+
+	_cg_viewer_title_lbl = Label.new()
+	_cg_viewer_title_lbl.add_theme_color_override("font_color", COLOR_GOLD)
+	_cg_viewer_title_lbl.add_theme_font_size_override("font_size", 26)
+	text_col.add_child(_cg_viewer_title_lbl)
+
+	_cg_viewer_sub_lbl = Label.new()
+	_cg_viewer_sub_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_cg_viewer_sub_lbl.add_theme_color_override("font_color", COLOR_PAPER)
+	_cg_viewer_sub_lbl.add_theme_font_size_override("font_size", 19)
+	text_col.add_child(_cg_viewer_sub_lbl)
+
+	_cg_viewer_close_btn = Button.new()
+	_cg_viewer_close_btn.text = "閉じる（Esc / クリック）"
+	_cg_viewer_close_btn.custom_minimum_size = Vector2(280, 56)
+	_cg_viewer_close_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_cg_viewer_close_btn.add_theme_font_size_override("font_size", 21)
+	_cg_viewer_close_btn.pressed.connect(_close_cg_viewer)
+	hbox.add_child(_cg_viewer_close_btn)
 
 
 func _make_title_btn(txt: String, font_sz: int, min_h: int) -> Button:
@@ -1267,6 +1479,8 @@ func _show_main_title_screen() -> void:
 	_backlog_overlay.visible = false
 	_ending_card_overlay.visible = false
 	_gallery_overlay.visible = false
+	if _cg_viewer_overlay != null:
+		_cg_viewer_overlay.visible = false
 	_confirm_overlay.visible = false
 	if _qol_overlays != null:
 		while _qol_overlays.close_top_overlay():
@@ -1437,6 +1651,8 @@ func _show_portal_screen() -> void:
 	_backlog_overlay.visible = false
 	_ending_card_overlay.visible = false
 	_gallery_overlay.visible = false
+	if _cg_viewer_overlay != null:
+		_cg_viewer_overlay.visible = false
 	_confirm_overlay.visible = false
 	if _qol_overlays != null:
 		while _qol_overlays.close_top_overlay():
@@ -1652,6 +1868,8 @@ func _show_title_screen() -> void:
 	_backlog_overlay.visible = false
 	_ending_card_overlay.visible = false
 	_gallery_overlay.visible = false
+	if _cg_viewer_overlay != null:
+		_cg_viewer_overlay.visible = false
 	_confirm_overlay.visible = false
 	if _qol_overlays != null:
 		while _qol_overlays.close_top_overlay():
@@ -1718,8 +1936,15 @@ func _begin_play_session() -> void:
 	_choice_overlay.visible = false
 	_ending_card_overlay.visible = false
 	_gallery_overlay.visible = false
+	if _cg_viewer_overlay != null:
+		_cg_viewer_overlay.visible = false
 	_backlog_overlay.visible = false
 	_confirm_overlay.visible = false
+	if _bg_cg_fade_tween != null and _bg_cg_fade_tween.is_valid():
+		_bg_cg_fade_tween.kill()
+	if _bg_prev_rect != null:
+		_bg_prev_rect.visible = false
+		_bg_prev_rect.texture = null
 	if _qol_overlays != null:
 		while _qol_overlays.close_top_overlay():
 			pass
@@ -1773,6 +1998,8 @@ func _enter_scene(
 	_at_choices = false
 	_choice_overlay.visible = false
 	_ending_card_overlay.visible = false
+	if _cg_viewer_overlay != null:
+		_cg_viewer_overlay.visible = false
 	_save_store.mark_scene_visited(scene_id)
 
 	var ch := str(_current_scene.get("chapter", ""))
@@ -2252,6 +2479,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not k.pressed or k.echo:
 			return
 
+		if _cg_viewer_overlay != null and _cg_viewer_overlay.visible:
+			if k.keycode == KEY_ESCAPE or k.keycode == KEY_SPACE or k.keycode == KEY_ENTER or k.keycode == KEY_KP_ENTER or k.keycode == KEY_Z:
+				_close_cg_viewer()
+				get_viewport().set_input_as_handled()
+			return
 		if _confirm_overlay.visible:
 			if k.keycode == KEY_ESCAPE:
 				_close_confirm_overlay()
@@ -2349,6 +2581,7 @@ func _is_any_modal_open() -> bool:
 		or _ending_card_overlay.visible
 		or _gallery_overlay.visible
 		or _confirm_overlay.visible
+		or (_cg_viewer_overlay != null and _cg_viewer_overlay.visible)
 		or (_qol_overlays != null and _qol_overlays.is_any_open())
 	)
 
@@ -2358,17 +2591,39 @@ func _is_any_modal_open() -> bool:
 func _apply_background(bg_id: String) -> void:
 	if bg_id == _current_bg_id and not bg_id.is_empty():
 		return
+	var prev_tex: Texture2D = _bg_texture_rect.texture if (_bg_texture_rect.visible and _bg_texture_rect.texture != null) else null
 	_current_bg_id = bg_id
 
 	var bg_map: Dictionary = _assets_cfg.get("backgrounds", {})
-	var rel_path := str(bg_map.get(bg_id, ""))
+	var cg_map: Dictionary = _assets_cfg.get("cg", {})
+	var rel_path := str(bg_map.get(bg_id, cg_map.get(bg_id, "")))
 	var tex := _load_texture_safe(rel_path)
 
+	if _bg_cg_fade_tween != null and _bg_cg_fade_tween.is_valid():
+		_bg_cg_fade_tween.kill()
+		_bg_cg_fade_tween = null
+	if _bg_prev_rect != null:
+		_bg_prev_rect.visible = false
+		_bg_prev_rect.modulate = Color.WHITE
+
 	if tex != null:
+		var is_cg_reveal := bg_id.begins_with("cg_") and prev_tex != null and not _is_skipping()
+		if is_cg_reveal and _bg_prev_rect != null:
+			_bg_prev_rect.texture = prev_tex
+			_bg_prev_rect.modulate = Color(1, 1, 1, 1)
+			_bg_prev_rect.visible = true
 		_bg_texture_rect.texture = tex
 		_bg_texture_rect.visible = true
 		_bg_fallback_host.visible = false
 		_bg_watermark.visible = false
+		if is_cg_reveal and _bg_prev_rect != null:
+			_bg_cg_fade_tween = create_tween()
+			_bg_cg_fade_tween.tween_property(_bg_prev_rect, "modulate:a", 0.0, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+			_bg_cg_fade_tween.tween_callback(func() -> void:
+				if _bg_prev_rect != null:
+					_bg_prev_rect.visible = false
+					_bg_prev_rect.texture = null
+			)
 	else:
 		_bg_texture_rect.texture = null
 		_bg_texture_rect.visible = false
@@ -2376,6 +2631,22 @@ func _apply_background(bg_id: String) -> void:
 		_fallback_bg_view.set_bg(bg_id)
 		_bg_watermark.text = "[BG: %s]" % bg_id if not bg_id.is_empty() else "[BG: none]"
 		_bg_watermark.visible = true
+
+
+func _resolve_ending_cg_texture(ending: Dictionary, episode_dir: String = "") -> Texture2D:
+	var cg_id := str(ending.get("cg", ""))
+	if cg_id.is_empty():
+		return null
+	var rel_path := ""
+	if episode_dir.is_empty() or episode_dir == _current_episode_dir:
+		var cg_map: Dictionary = _assets_cfg.get("cg", {})
+		rel_path = str(cg_map.get(cg_id, ""))
+	if rel_path.is_empty():
+		rel_path = "assets/cg/%s.png" % cg_id
+	var gm := _get_game_manager()
+	var target_dir := episode_dir if not episode_dir.is_empty() else _current_episode_dir
+	var res_path := str(gm.call("resolve_asset_path", rel_path, target_dir))
+	return gm.call("load_texture_safe", res_path) as Texture2D
 
 
 func _apply_vignette_mood(effect_name: String, scene_id: String, instant: bool = false) -> void:
@@ -3382,6 +3653,7 @@ func _show_ending_card(ending: Dictionary) -> void:
 	_update_skip_button_visual()
 	_update_auto_button_visual()
 
+	_current_ending_data = ending.duplicate(true)
 	var ed_id := str(ending.get("id", ""))
 	var ed_num := str(ending.get("number", ""))
 	var ed_title := str(ending.get("title", ""))
@@ -3403,9 +3675,39 @@ func _show_ending_card(ending: Dictionary) -> void:
 		"END_5_TRUE":
 			frame_col = Color("E6C675")
 			border_w = 4
-	var end_sb := _make_box_style(Color(0.055, 0.048, 0.062, 0.96), frame_col, border_w, 72, 57)
+
+	var cg_tex := _resolve_ending_cg_texture(ending)
+	var has_cg := cg_tex != null
+
+	var ending_dim := $ShakeRoot/EndingCardOverlay/EndingDim as ColorRect
+	if ending_dim != null:
+		ending_dim.color = Color(0.031, 0.027, 0.035, 0.72 if has_cg else 0.88)
+	if _ending_bg_cg_rect != null:
+		_ending_bg_cg_rect.texture = cg_tex
+		_ending_bg_cg_rect.visible = has_cg
+
+	if _ending_cg_frame != null and _ending_cg_rect != null:
+		_ending_cg_rect.texture = cg_tex
+		_ending_cg_frame.visible = has_cg
+		var cg_box_sb := _make_box_style(Color(0.03, 0.03, 0.04, 1.0), frame_col, 2, 4, 4)
+		_ending_cg_frame.add_theme_stylebox_override("panel", cg_box_sb)
+	if _ending_fullscreen_cg_btn != null:
+		_ending_fullscreen_cg_btn.visible = has_cg
+
+	var pad_x := 54 if has_cg else 72
+	var pad_y := 32 if has_cg else 57
+	_ending_card_panel.custom_minimum_size = Vector2(1120, 0) if has_cg else Vector2(1170, 585)
+	var end_sb := _make_box_style(Color(0.055, 0.048, 0.062, 0.94 if has_cg else 0.96), frame_col, border_w, pad_x, pad_y)
 	_ending_card_panel.add_theme_stylebox_override("panel", end_sb)
+	if _ending_vbox != null:
+		_ending_vbox.add_theme_constant_override("separation", 14 if has_cg else 27)
+	if _ending_spacer != null:
+		_ending_spacer.custom_minimum_size = Vector2(0, 6 if has_cg else 21)
+
 	_ending_num_label.add_theme_color_override("font_color", frame_col.lightened(0.18))
+	_ending_num_label.add_theme_font_size_override("font_size", 26 if has_cg else 30)
+	_ending_title_label.add_theme_font_size_override("font_size", 48 if has_cg else 60)
+	_ending_sub_label.add_theme_font_size_override("font_size", 23 if has_cg else 30)
 
 	if ed_id == "END_5_TRUE":
 		_ending_num_label.text = "★ TRUE END ―― 終幕・第%s" % ed_num if not ed_num.is_empty() else "★ TRUE END"
@@ -3416,6 +3718,8 @@ func _show_ending_card(ending: Dictionary) -> void:
 	_play_sm_se("temple_bell", 0.9)
 
 	var actions_row := _ending_gallery_btn.get_parent() as Control
+	if _ending_cg_frame != null:
+		_ending_cg_frame.modulate.a = 0.0 if has_cg else 1.0
 	_ending_num_label.modulate.a = 0.0
 	_ending_title_label.modulate.a = 0.0
 	_ending_sub_label.modulate.a = 0.0
@@ -3424,17 +3728,21 @@ func _show_ending_card(ending: Dictionary) -> void:
 
 	_ending_card_overlay.visible = true
 	_ending_card_overlay.modulate = Color(1, 1, 1, 0)
-	_ending_card_panel.pivot_offset = _ending_card_panel.size * 0.5
+	var target_sz := _ending_card_panel.get_combined_minimum_size()
+	_ending_card_panel.pivot_offset = target_sz * 0.5
 	_ending_card_panel.scale = Vector2(0.96, 0.96)
 	var tw := create_tween()
 	tw.tween_property(_ending_card_overlay, "modulate:a", 1.0, 0.50).set_trans(Tween.TRANS_SINE)
 	tw.parallel().tween_property(_ending_card_panel, "scale", Vector2.ONE, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(0.24)
-	tw.tween_property(_ending_num_label, "modulate:a", 1.0, 0.30).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(_ending_title_label, "modulate:a", 1.0, 0.40).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(_ending_sub_label, "modulate:a", 1.0, 0.35).set_trans(Tween.TRANS_SINE)
+	if has_cg and _ending_cg_frame != null:
+		tw.tween_property(_ending_cg_frame, "modulate:a", 1.0, 0.36).set_trans(Tween.TRANS_SINE)
+	else:
+		tw.tween_interval(0.24)
+	tw.tween_property(_ending_num_label, "modulate:a", 1.0, 0.28).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(_ending_title_label, "modulate:a", 1.0, 0.36).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(_ending_sub_label, "modulate:a", 1.0, 0.32).set_trans(Tween.TRANS_SINE)
 	if actions_row != null:
-		tw.tween_property(actions_row, "modulate:a", 1.0, 0.28).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(actions_row, "modulate:a", 1.0, 0.26).set_trans(Tween.TRANS_SINE)
 	_focus_control(_ending_gallery_btn)
 
 
@@ -3631,20 +3939,75 @@ func _create_ending_card_item(ed: Dictionary, unlocked: bool) -> PanelContainer:
 	var ed_id := str(ed.get("id", ""))
 	var is_true_end := (ed_id == "END_5_TRUE")
 	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(660, 232)
+	card.custom_minimum_size = Vector2(660, 246)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 	var border_col := (Color("E6C675") if is_true_end else COLOR_GOLD) if unlocked else Color(0.32, 0.30, 0.28, 0.7)
 	var bg_col := (Color(0.15, 0.125, 0.08, 0.96) if is_true_end else Color(0.11, 0.095, 0.125, 0.95)) if unlocked else Color(0.06, 0.06, 0.08, 0.92)
 	var border_w := 2 if (unlocked and is_true_end) else 1
-	card.add_theme_stylebox_override("panel", _make_box_style(bg_col, border_col, border_w, 30, 20))
+	card.add_theme_stylebox_override("panel", _make_box_style(bg_col, border_col, border_w, 26, 18))
 
 	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 10)
+	vbox.add_theme_constant_override("separation", 12)
 	card.add_child(vbox)
 
+	var top_split := HBoxContainer.new()
+	top_split.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	top_split.add_theme_constant_override("separation", 18)
+	vbox.add_child(top_split)
+
+	# 16:9 イベントCG サムネイル（240x136）または 未解放CGプレースホルダ
+	var cg_tex := _resolve_ending_cg_texture(ed) if unlocked else null
+	var thumb_frame := PanelContainer.new()
+	thumb_frame.custom_minimum_size = Vector2(240, 136)
+	thumb_frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var thumb_border := (Color("E6C675") if is_true_end else COLOR_GOLD) if (unlocked and cg_tex != null) else Color(0.32, 0.30, 0.28, 0.65)
+	thumb_frame.add_theme_stylebox_override("panel", _make_box_style(Color(0.04, 0.04, 0.055, 0.96), thumb_border, 1, 2, 2))
+	top_split.add_child(thumb_frame)
+
+	var thumb_btn: Button = null
+	if unlocked and cg_tex != null:
+		thumb_btn = Button.new()
+		thumb_btn.name = "CgThumbBtn"
+		thumb_btn.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		thumb_btn.flat = true
+		thumb_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		var t_norm := StyleBoxEmpty.new()
+		var t_hi := StyleBoxFlat.new()
+		t_hi.bg_color = Color(1, 1, 1, 0.06)
+		t_hi.border_color = Color("F2DF9F")
+		t_hi.set_border_width_all(2)
+		thumb_btn.add_theme_stylebox_override("normal", t_norm)
+		thumb_btn.add_theme_stylebox_override("hover", t_hi)
+		thumb_btn.add_theme_stylebox_override("focus", t_hi)
+		thumb_btn.add_theme_stylebox_override("pressed", t_hi)
+
+		var thumb_rect := TextureRect.new()
+		thumb_rect.texture = cg_tex
+		thumb_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		thumb_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		thumb_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		thumb_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		thumb_btn.add_child(thumb_rect)
+		thumb_frame.add_child(thumb_btn)
+	else:
+		var sealed_lbl := Label.new()
+		sealed_lbl.text = "未解放CG" if not unlocked else "CG記録なし"
+		sealed_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sealed_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		sealed_lbl.add_theme_color_override("font_color", Color(0.55, 0.52, 0.46, 0.72))
+		sealed_lbl.add_theme_font_size_override("font_size", 18)
+		thumb_frame.add_child(sealed_lbl)
+
+	var meta_col := VBoxContainer.new()
+	meta_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	meta_col.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	meta_col.add_theme_constant_override("separation", 6)
+	top_split.add_child(meta_col)
+
 	var top_row := HBoxContainer.new()
-	vbox.add_child(top_row)
+	top_row.add_theme_constant_override("separation", 8)
+	meta_col.add_child(top_row)
 
 	var num_lbl := Label.new()
 	var num_str := str(ed.get("number", "?"))
@@ -3656,50 +4019,69 @@ func _create_ending_card_item(ed: Dictionary, unlocked: bool) -> PanelContainer:
 		num_lbl.text = "第%s幕" % num_str
 	num_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	num_lbl.add_theme_color_override("font_color", COLOR_GOLD if unlocked else COLOR_MUTED)
-	num_lbl.add_theme_font_size_override("font_size", 24)
+	num_lbl.add_theme_font_size_override("font_size", 21)
 	top_row.add_child(num_lbl)
 
 	var badge := Label.new()
 	badge.text = ("【真終幕・達成済】" if is_true_end else "【達成済】") if unlocked else "【未到達】"
 	badge.add_theme_color_override("font_color", (Color("E6C675") if is_true_end else COLOR_CRIMSON.lightened(0.28)) if unlocked else COLOR_MUTED)
-	badge.add_theme_font_size_override("font_size", 23)
+	badge.add_theme_font_size_override("font_size", 20)
 	top_row.add_child(badge)
 
 	var title_lbl := Label.new()
 	title_lbl.text = str(ed.get("title", "")) if unlocked else "？？？？？？"
+	title_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	title_lbl.add_theme_color_override("font_color", COLOR_PAPER if unlocked else COLOR_MUTED)
-	title_lbl.add_theme_font_size_override("font_size", 34)
-	vbox.add_child(title_lbl)
+	title_lbl.add_theme_font_size_override("font_size", 27)
+	meta_col.add_child(title_lbl)
 
 	var sub_lbl := Label.new()
 	sub_lbl.text = str(ed.get("subtitle", "")) if unlocked else ("真ルート条件を満たすと解放される終幕" if is_true_end else "分岐の選択により解放される終幕")
 	sub_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sub_lbl.add_theme_color_override("font_color", COLOR_GOLD if unlocked else Color(0.55, 0.53, 0.50, 0.8))
-	sub_lbl.add_theme_font_size_override("font_size", 21)
-	vbox.add_child(sub_lbl)
+	sub_lbl.add_theme_font_size_override("font_size", 18)
+	meta_col.add_child(sub_lbl)
+
+	var foot := HBoxContainer.new()
+	foot.custom_minimum_size = Vector2(0, 44)
+	foot.alignment = BoxContainer.ALIGNMENT_END
+	foot.add_theme_constant_override("separation", 10)
+	vbox.add_child(foot)
 
 	if unlocked:
-		var foot := HBoxContainer.new()
-		foot.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		foot.alignment = BoxContainer.ALIGNMENT_END
-		foot.add_theme_constant_override("separation", 14)
-		vbox.add_child(foot)
-
 		var loc_lbl := Label.new()
 		loc_lbl.text = str(ed.get("location", ""))
 		loc_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		loc_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		loc_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		loc_lbl.add_theme_color_override("font_color", COLOR_MUTED)
-		loc_lbl.add_theme_font_size_override("font_size", 19)
+		loc_lbl.add_theme_font_size_override("font_size", 18)
 		foot.add_child(loc_lbl)
+
+		if cg_tex != null:
+			var cg_btn := Button.new()
+			cg_btn.name = "ViewCgBtn"
+			cg_btn.text = "CG鑑賞"
+			cg_btn.custom_minimum_size = Vector2(126, 44)
+			cg_btn.add_theme_font_size_override("font_size", 19)
+			cg_btn.pressed.connect(func() -> void:
+				_play_ui_click()
+				_open_cg_viewer(cg_tex, ed, cg_btn)
+			)
+			foot.add_child(cg_btn)
+			if thumb_btn != null:
+				thumb_btn.pressed.connect(func() -> void:
+					_play_ui_click()
+					_open_cg_viewer(cg_tex, ed, cg_btn)
+				)
 
 		var replay_scene := str(ed.get("scene_id", ""))
 		if not replay_scene.is_empty() and _scenes.has(replay_scene):
 			var replay_btn := Button.new()
+			replay_btn.name = "ReplayBtn"
 			replay_btn.text = "◆ 再鑑賞"
-			replay_btn.custom_minimum_size = Vector2(150, 46)
-			replay_btn.add_theme_font_size_override("font_size", 21)
+			replay_btn.custom_minimum_size = Vector2(142, 44)
+			replay_btn.add_theme_font_size_override("font_size", 19)
 			replay_btn.pressed.connect(func() -> void:
 				_play_sm_se("ui_confirm", 0.85)
 				_get_game_manager().call("reset_flags")
@@ -3709,8 +4091,49 @@ func _create_ending_card_item(ed: Dictionary, unlocked: bool) -> PanelContainer:
 				_enter_scene(replay_scene, true, 0, false)
 			)
 			foot.add_child(replay_btn)
+	else:
+		var hint_lbl := Label.new()
+		hint_lbl.text = "到達することでイベントCG・再鑑賞が解放されます"
+		hint_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		hint_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hint_lbl.add_theme_color_override("font_color", Color(0.55, 0.52, 0.46, 0.72))
+		hint_lbl.add_theme_font_size_override("font_size", 18)
+		foot.add_child(hint_lbl)
 
 	return card
+
+
+func _open_cg_viewer(tex: Texture2D, ending: Dictionary, return_focus: Control = null) -> void:
+	if _cg_viewer_overlay == null or tex == null:
+		return
+	_cg_viewer_return_focus = return_focus
+	_cg_viewer_rect.texture = tex
+	var ed_id := str(ending.get("id", ""))
+	var ed_num := str(ending.get("number", ""))
+	var ed_title := str(ending.get("title", ""))
+	var prefix := ("★ TRUE END 第%s幕" if ed_id == "END_5_TRUE" else "終幕・第%s") % ed_num
+	_cg_viewer_title_lbl.text = "%s　『%s』" % [prefix, ed_title]
+	_cg_viewer_sub_lbl.text = str(ending.get("subtitle", ""))
+	_cg_viewer_overlay.visible = true
+	_cg_viewer_overlay.modulate = Color(1, 1, 1, 0)
+	var tw := create_tween()
+	tw.tween_property(_cg_viewer_overlay, "modulate:a", 1.0, 0.22).set_trans(Tween.TRANS_SINE)
+	_focus_control(_cg_viewer_close_btn)
+
+
+func _close_cg_viewer() -> void:
+	if _cg_viewer_overlay == null or not _cg_viewer_overlay.visible:
+		return
+	_play_ui_click()
+	_cg_viewer_overlay.visible = false
+	var target := _cg_viewer_return_focus
+	_cg_viewer_return_focus = null
+	if target != null and is_instance_valid(target) and target.is_visible_in_tree():
+		_focus_control(target)
+	elif _gallery_overlay.visible:
+		_focus_control(_gallery_close_btn)
+	elif _ending_card_overlay.visible:
+		_focus_control(_ending_gallery_btn)
 
 
 func _close_gallery() -> void:
