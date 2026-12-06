@@ -26,13 +26,13 @@
       "title": "近江屋・残照録",
       "subtitle": "〜慶応三年、その先の海援〜",
       "seal": "近江残照",
-      "logo": "",
+      "logo": "assets/title_logo.png",
       "protagonist": "坂本龍馬",
       "summary": "京・近江屋の凶刃を紙一重で生き延びた風雲児。薩長藩閥による新政府の専横を止め、真の海援国家を創り上げられるか。",
       "accent_color": "#2E6B7E",
       "dir": "res://episodes/02_ryoma",
       "total_endings": 5,
-      "available": false
+      "available": true
     },
     {
       "id": "03_yoshitsune",

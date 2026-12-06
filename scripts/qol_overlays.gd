@@ -461,10 +461,9 @@ func _refresh_chapter_overlay() -> void:
 
 func _get_ordered_scene_ids() -> Array[String]:
 	var result: Array[String] = []
-	if _episode_id == SaveStore.DEFAULT_EPISODE_ID:
-		for sid in SaveStore.CHAPTER_ORDER:
-			if _scenes.has(sid):
-				result.append(sid)
+	for sid in SaveStore.CHAPTER_ORDER:
+		if _scenes.has(sid):
+			result.append(sid)
 	for k in _scenes.keys():
 		var sid := str(k)
 		if not result.has(sid):
@@ -478,8 +477,12 @@ func _route_badge_info(sid: String, sc: Dictionary) -> Dictionary:
 	if sid.begins_with("pro_"):
 		return {"text": "序章", "color": COLOR_GOLD}
 	if sid.begins_with("routeA_"):
+		if _episode_id == "02_ryoma":
+			return {"text": "維新篇", "color": Color("4DB2CC")}
 		return {"text": "覇道篇", "color": COLOR_CRIMSON.lightened(0.32)}
 	if sid.begins_with("routeB_"):
+		if _episode_id == "02_ryoma":
+			return {"text": "海援篇", "color": Color("6B7AC9").lightened(0.18)}
 		return {"text": "暗躍篇", "color": Color("7E6BB8").lightened(0.2)}
 	if sc.has("ending"):
 		return {"text": "終幕", "color": COLOR_GOLD.lightened(0.15)}

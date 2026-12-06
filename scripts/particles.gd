@@ -104,6 +104,9 @@ func _rebuild_particles() -> void:
 		"dust":
 			for i in 62:
 				_particles.append(_make_dust_mote(w, h))
+		"snow":
+			for i in 95:
+				_particles.append(_make_snowflake(w, h, true))
 
 
 func _make_ember(w: float, h: float, scatter_y: bool) -> Dictionary:
@@ -186,6 +189,21 @@ func _make_dust_mote(w: float, h: float) -> Dictionary:
 	}
 
 
+func _make_snowflake(w: float, h: float, scatter_y: bool) -> Dictionary:
+	var depth := _rng.randf()
+	return {
+		"x": _rng.randf_range(-40.0, w + 40.0),
+		"y": _rng.randf_range(-20.0, h) if scatter_y else _rng.randf_range(-60.0, -10.0),
+		"vx": _rng.randf_range(-28.0, 14.0),
+		"vy": lerpf(42.0, 118.0, depth),
+		"sway": _rng.randf_range(14.0, 36.0),
+		"sway_speed": _rng.randf_range(0.8, 1.9),
+		"radius": lerpf(1.8, 5.5, depth),
+		"phase": _rng.randf_range(0.0, TAU),
+		"alpha": lerpf(0.35, 0.85, depth),
+	}
+
+
 func _process(delta: float) -> void:
 	_time += delta
 	if not is_equal_approx(_fade_alpha, _target_alpha):
@@ -242,6 +260,14 @@ func _process(delta: float) -> void:
 				p["phase"] += delta * 1.1
 				p["x"] = wrapf(p["x"] + (p["vx"] + sin(p["phase"]) * 6.0) * delta, -15.0, w + 15.0)
 				p["y"] = wrapf(p["y"] + (p["vy"] + cos(p["phase"] * 0.8) * 4.5) * delta, 0.0, h * 0.92)
+		"snow":
+			for i in _particles.size():
+				var p: Dictionary = _particles[i]
+				p["phase"] += delta * float(p["sway_speed"])
+				p["x"] += (float(p["vx"]) + sin(float(p["phase"])) * float(p["sway"])) * delta
+				p["y"] += float(p["vy"]) * delta
+				if float(p["y"]) > h + 20.0 or float(p["x"]) < -60.0 or float(p["x"]) > w + 60.0:
+					_particles[i] = _make_snowflake(w, h, false)
 
 	queue_redraw()
 
@@ -266,6 +292,8 @@ func _draw() -> void:
 			_draw_sunbeams(h)
 		"dust":
 			_draw_dust(w, h)
+		"snow":
+			_draw_snow(w, h)
 
 
 func _draw_embers(w: float, h: float) -> void:
@@ -435,3 +463,19 @@ func _draw_dust(w: float, h: float) -> void:
 		var pos := Vector2(float(p["x"]), float(p["y"]))
 		draw_circle(pos, r * 1.8, Color(0.78, 0.66, 0.42, a * 0.22))
 		draw_circle(pos, r, Color(0.94, 0.88, 0.76, a))
+
+
+func _draw_snow(w: float, h: float) -> void:
+	var mist_top := Color(0.68, 0.78, 0.90, 0.0)
+	var mist_bot := Color(0.72, 0.82, 0.92, 0.14 * _fade_alpha)
+	draw_polygon(
+		PackedVector2Array([Vector2(0, h * 0.56), Vector2(w, h * 0.56), Vector2(w, h), Vector2(0, h)]),
+		PackedColorArray([mist_top, mist_top, mist_bot, mist_bot])
+	)
+	for p in _particles:
+		var breath: float = 0.75 + 0.25 * sin(float(p["phase"]))
+		var a: float = float(p["alpha"]) * breath * _fade_alpha
+		var r: float = float(p["radius"])
+		var pos := Vector2(float(p["x"]), float(p["y"]))
+		draw_circle(pos, r * 2.1, Color(0.78, 0.88, 0.98, a * 0.24))
+		draw_circle(pos, r, Color(0.94, 0.97, 1.0, a))

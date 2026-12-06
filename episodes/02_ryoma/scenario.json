@@ -1,0 +1,1332 @@
+{
+  "meta": {
+    "title": "近江屋・残照録 〜慶応三年、その先の海援〜",
+    "version": "1.0.0",
+    "startScene": "pro_01",
+    "totalEndings": 5
+  },
+  "assets": {
+    "backgrounds": {
+      "bg_omiya_room": "assets/bg/bg_omiya_room.png",
+      "bg_omiya_ambush": "assets/bg/bg_omiya_ambush.png",
+      "bg_takasegawa_rain": "assets/bg/bg_takasegawa_rain.png",
+      "bg_kamogawa_mist": "assets/bg/bg_kamogawa_mist.png",
+      "bg_satsuma_estate": "assets/bg/bg_satsuma_estate.png",
+      "bg_fudodo_alley": "assets/bg/bg_fudodo_alley.png",
+      "bg_osaka_castle_hall": "assets/bg/bg_osaka_castle_hall.png",
+      "bg_yodogawa_camp": "assets/bg/bg_yodogawa_camp.png",
+      "bg_toba_mist": "assets/bg/bg_toba_mist.png",
+      "bg_glover_mansion": "assets/bg/bg_glover_mansion.png",
+      "bg_nagasaki_pier": "assets/bg/bg_nagasaki_pier.png",
+      "bg_osaka_kaientai": "assets/bg/bg_osaka_kaientai.png",
+      "bg_hakodate_tavern": "assets/bg/bg_hakodate_tavern.png"
+    },
+    "cg": {
+      "cg_end_01": "assets/cg/cg_end_01.png",
+      "cg_end_02": "assets/cg/cg_end_02.png",
+      "cg_end_03": "assets/cg/cg_end_03.png",
+      "cg_end_04": "assets/cg/cg_end_04.png",
+      "cg_end_05_true": "assets/cg/cg_end_05_true.png"
+    },
+    "characters": {
+      "ryoma_normal": "assets/char/char_ryoma_normal.png",
+      "ryoma_wounded": "assets/char/char_ryoma_wounded.png",
+      "ryoma_ronin": "assets/char/char_ryoma_ronin.png",
+      "ryoma_merchant": "assets/char/char_ryoma_merchant.png",
+      "nakaoka_normal": "assets/char/char_nakaoka_normal.png",
+      "nakaoka_wounded": "assets/char/char_nakaoka_wounded.png",
+      "mutsu_normal": "assets/char/char_mutsu_normal.png",
+      "mutsu_serious": "assets/char/char_mutsu_serious.png",
+      "oryo_normal": "assets/char/char_oryo_normal.png",
+      "oryo_worried": "assets/char/char_oryo_worried.png",
+      "hijikata_normal": "assets/char/char_hijikata_normal.png",
+      "hijikata_combat": "assets/char/char_hijikata_combat.png",
+      "okubo_normal": "assets/char/char_okubo_normal.png",
+      "okubo_cold": "assets/char/char_okubo_cold.png",
+      "saigo_normal": "assets/char/char_saigo_normal.png",
+      "katsu_normal": "assets/char/char_katsu_normal.png",
+      "keiki_normal": "assets/char/char_keiki_normal.png",
+      "glover_normal": "assets/char/char_glover_normal.png"
+    },
+    "bgm": {
+      "title_theme": "assets/bgm/title_theme.ogg",
+      "kyoto_rain_tension": "assets/bgm/kyoto_rain_tension.ogg",
+      "omiya_ambush": "assets/bgm/omiya_ambush.ogg",
+      "mist_resolve": "assets/bgm/mist_resolve.ogg",
+      "satsuma_intrigue": "assets/bgm/satsuma_intrigue.ogg",
+      "shinsengumi_blade": "assets/bgm/shinsengumi_blade.ogg",
+      "castle_negotiation": "assets/bgm/castle_negotiation.ogg",
+      "toba_standoff": "assets/bgm/toba_standoff.ogg",
+      "nagasaki_harbor": "assets/bgm/nagasaki_harbor.ogg",
+      "hakodate_snow": "assets/bgm/hakodate_snow.ogg",
+      "ending_iron_chair": "assets/bgm/ending_iron_chair.ogg",
+      "ending_voyage": "assets/bgm/ending_voyage.ogg",
+      "ending_tragedy": "assets/bgm/ending_tragedy.ogg"
+    },
+    "se": {
+      "gunshot": "assets/se/gunshot.ogg",
+      "sword_slash": "assets/se/sword_slash.ogg",
+      "door_slam": "assets/se/door_slam.ogg",
+      "crash_fire": "assets/se/crash_fire.ogg",
+      "gun_volley": "assets/se/gun_volley.ogg",
+      "ocean_waves": "assets/se/ocean_waves.ogg",
+      "abacus_coins": "assets/se/abacus_coins.ogg",
+      "ringing_ears": "assets/se/ringing_ears.ogg",
+      "curtain_open": "assets/se/curtain_open.ogg",
+      "armor_march": "assets/se/armor_march.ogg",
+      "temple_bell": "assets/se/temple_bell.ogg",
+      "revolver_cock": "assets/se/revolver_cock.ogg",
+      "cannon_fire": "assets/se/cannon_fire.ogg",
+      "steam_whistle": "assets/se/steam_whistle.ogg",
+      "pocket_watch": "assets/se/pocket_watch.ogg"
+    }
+  },
+  "scenes": {
+    "pro_01": {
+      "chapter": "序章・一",
+      "title": "霜夜の密議",
+      "location": "慶応三年 十一月十五日 夜 ― 京・近江屋二階",
+      "bg": "bg_omiya_room",
+      "bgm": "kyoto_rain_tension",
+      "effect": "rain",
+      "ambient": "rain",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "慶応三年十一月十五日。冷たい秋雨が京の屋根を叩く夜、河原町通の醤油商・近江屋の二階では、二人の土佐人が小さな火鉢を囲んでいた。"
+        },
+        {
+          "speaker": "中岡慎太郎",
+          "text": "「龍馬、いい加減に目を覚ませ。大政奉還は成ったが、薩長はもはや武力による倒幕しか見ておらん。口先と紙切れだけで二百六十年の徳川が倒れるものか」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "nakaoka_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「慎太郎、わしも阿呆ではないき。徳川の権力を丸裸にした上で、諸侯と賢才を集めた新しい議会を創る――それが一番血を流さずに済む道じゃ」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": true },
+            { "id": "nakaoka_normal", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "中岡慎太郎",
+          "text": "「だが大久保も西郷も、徳川を議席に座らせる気など毛頭ない。……それどころか、貴様の『公議政体論』そのものを邪魔者扱いし始めているぞ」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "nakaoka_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「……それでも、同じ日本人同士が海を睨む前に殺し合うてはならん。黒船はもう、いつでもこの国の喉元に大砲を向けられる位置におるんじゃ」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": true },
+            { "id": "nakaoka_normal", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "その時だった。階下の土間から、雨音に紛れた鋭い足音と、下僕の藤吉が短く呻く声が響いた。"
+        },
+        {
+          "speaker": "中岡慎太郎",
+          "text": "「……誰だ！？ 龍馬、障子を！」",
+          "se": "door_slam",
+          "shake": true,
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "nakaoka_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「しまった、見廻組か新撰組か……！ 慎太郎、刀は床の間じゃ！」",
+          "se": "revolver_cock",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": true },
+            { "id": "nakaoka_normal", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "階段を踏み鳴らす無数の足音。二階の襖が乱暴に蹴り開けられ、濡れた羽織を纏った刺客たちの白刃が、行灯の灯りを斬り裂いた。"
+        }
+      ],
+      "next": "pro_02"
+    },
+    "pro_02": {
+      "chapter": "序章・二",
+      "title": "血煙の二階",
+      "location": "慶応三年 十一月十五日 深夜 ― 近江屋・斬り合いの座敷",
+      "bg": "bg_omiya_ambush",
+      "bgm": "omiya_ambush",
+      "effect": "dust",
+      "ambient": "none",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "『坂本殿、御用！』――低い掛け声と共に、見廻組の剣客たちが狭い座敷へ雪崩れ込む。行灯が斬り倒され、室内が深い闇と火鉢の赤に染まった。",
+          "se": "sword_slash",
+          "shake": true,
+          "flash": "white",
+          "sprites": []
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「くそっ、間に合わんか……！」",
+          "se": "sword_slash",
+          "flash": "red",
+          "sprites": [
+            { "id": "ryoma_wounded", "pos": "left", "active": true },
+            { "id": "nakaoka_wounded", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "鞘ごと刀を掴んで受け止めたものの、敵の二の太刀が龍馬の額を掠め、熱い鮮血が視界を覆う。だがその瞬間、中岡慎太郎が短刀一本で刺客の間合いへ飛び込んだ。"
+        },
+        {
+          "speaker": "中岡慎太郎",
+          "text": "「ぐっ……！ 龍馬、お前は裏の物干しから屋根へ逃げろ！ わしがここを食い止める！」",
+          "se": "sword_slash",
+          "shake": true,
+          "sprites": [
+            { "id": "ryoma_wounded", "pos": "left", "active": false },
+            { "id": "nakaoka_wounded", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「馬鹿を言うな、慎太郎！ お前を置いて逃げるわけにいくか！」",
+          "sprites": [
+            { "id": "ryoma_wounded", "pos": "left", "active": true },
+            { "id": "nakaoka_wounded", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "中岡慎太郎",
+          "text": "「新国家の設計図はお前が生きねば消える！ 早く行け――龍馬ッ！」",
+          "sprites": [
+            { "id": "ryoma_wounded", "pos": "left", "active": false },
+            { "id": "nakaoka_wounded", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "血を吐きながら敵の腕に組み付く中岡。龍馬は歯を食いしばり、懐からスミス＆ウェッソンの六連発拳銃を引き抜いた。",
+          "se": "gunshot",
+          "shake": true,
+          "flash": "white"
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「……必ず生き延びて、お前の分まで見届けるき！」",
+          "se": "gunshot",
+          "sprites": [
+            { "id": "ryoma_wounded", "pos": "left", "active": true },
+            { "id": "nakaoka_wounded", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "硝煙が狭い座敷に立ち込め、刺客たちが怯んだ一瞬の隙を突く。龍馬は血まみれの中岡を抱え上げると、破れた雨戸を蹴破って夜の屋根へと転がり出た。",
+          "se": "crash_fire",
+          "shake": true,
+          "sprites": []
+        },
+        {
+          "speaker": "",
+          "text": "階下から上がる怒号と追手の足音。冷たい雨の中、二人は高瀬川の闇へと姿を消した。"
+        }
+      ],
+      "next": "pro_03"
+    },
+    "pro_03": {
+      "chapter": "序章・三",
+      "title": "高瀬川の黒雨",
+      "location": "慶応三年 十一月十六日 未明 ― 京・高瀬川沿いの裏路地",
+      "bg": "bg_takasegawa_rain",
+      "bgm": "mist_resolve",
+      "effect": "rain",
+      "ambient": "rain",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "雨が血の匂いを洗い流す高瀬川沿いの土蔵裏。待機していた陸奥宗光とおりょうが駆け寄り、息も絶え絶えの二人を支えた。"
+        },
+        {
+          "speaker": "おりょう",
+          "text": "「龍馬さん！ 額が……！ しっかりしてください、今すぐ手当てを――」",
+          "sprites": [
+            { "id": "ryoma_wounded", "pos": "left", "active": false },
+            { "id": "oryo_worried", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「わしは掠り傷じゃ。……それより慎太郎を診てやってくれ、頼む……！」",
+          "sprites": [
+            { "id": "ryoma_wounded", "pos": "left", "active": true },
+            { "id": "oryo_worried", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "陸奥宗光",
+          "text": "「……駄目です、先生。中岡殿の傷は深すぎる。すでに脈が……」",
+          "sprites": [
+            { "id": "mutsu_serious", "pos": "left", "active": true },
+            { "id": "nakaoka_wounded", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "中岡慎太郎",
+          "text": "「龍馬……聞け。薩長はもう兵を京へ動かしている……。お前が死ねば、誰も連中の武力討幕を止められん……。だが、お前が生きていることを知れば、今度こそ新撰組も薩長も、本気で命を奪いに来るぞ……」",
+          "sprites": [
+            { "id": "ryoma_wounded", "pos": "left", "active": false },
+            { "id": "nakaoka_wounded", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「慎太郎……！」",
+          "sprites": [
+            { "id": "ryoma_wounded", "pos": "left", "active": true },
+            { "id": "nakaoka_wounded", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "中岡の手が静かに石畳へ落ちた。見開かれた瞳の奥に宿っていたのは、幕府への怒りでもなく、ただ新しい日本の行く末への深い憂いだった。",
+          "sprites": []
+        },
+        {
+          "speaker": "陸奥宗光",
+          "text": "「夜が明ければ、京中に『坂本龍馬、近江屋にて横死』の報が流れます。……先生、我々はどう動くべきですか」",
+          "sprites": [
+            { "id": "ryoma_wounded", "pos": "left", "active": false },
+            { "id": "mutsu_serious", "pos": "right", "active": true }
+          ]
+        }
+      ],
+      "next": "pro_04"
+    },
+    "pro_04": {
+      "chapter": "序章・四",
+      "title": "朝霧の鴨川・運命の分岐",
+      "location": "慶応三年 十一月十六日 朝 ― 京・鴨川の河原",
+      "bg": "bg_kamogawa_mist",
+      "bgm": "mist_resolve",
+      "effect": "mist",
+      "ambient": "none",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "夜明けの鴨川を白い霧が覆う。対岸の町並みからは、早くも瓦版売りの声が微かに風に乗って聞こえていた。"
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「……俺が死んだことになれば、薩長は遠慮なく王政復古のクーデターを起こし、徳川を挑発して日本を真っ二つの内戦へ叩き込むじゃろう」",
+          "sprites": [
+            { "id": "ryoma_wounded", "pos": "left", "active": true },
+            { "id": "mutsu_normal", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "陸奥宗光",
+          "text": "「ですが、生きていると名乗り出れば、佐幕派の刃だけでなく薩長自身からも疎まれる危険があります。あるいは――このまま『死者』となり、長崎の海から別の手で動かす手もございます」",
+          "sprites": [
+            { "id": "ryoma_wounded", "pos": "left", "active": false },
+            { "id": "mutsu_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "額の包帯に手を当て、龍馬は東の空を仰いだ。近江屋で一度死にかけた男の選択が、この国の幕末を塗り替える。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "表舞台へ名乗り出て、薩長と旧幕府の全面戦争を正面から止めに行く",
+          "sub": "【維新篇】生存を明かし、薩長・新撰組・慶喜の間を駆け抜けて無血の新政権を目指す",
+          "target": "routeA_01"
+        },
+        {
+          "label": "「龍馬は近江屋で死んだ」ままにして、才谷梅太郎として海へ潜る",
+          "sub": "【海援篇】長崎・グラバー邸を拠点に、闇の海商として歴史の裏から国を操る",
+          "target": "routeB_01"
+        }
+      ]
+    },
+    "routeA_01": {
+      "chapter": "維新篇・一",
+      "title": "冷徹なる王政復古",
+      "location": "慶応三年 十二月九日 ― 京・薩摩藩邸の奥座敷",
+      "bg": "bg_satsuma_estate",
+      "bgm": "satsuma_intrigue",
+      "effect": "dust",
+      "ambient": "none",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "十二月九日、王政復古の大号令が発せられたその日。龍馬は陸奥を伴い、厳戒態勢の薩摩藩邸へ姿を現した。"
+        },
+        {
+          "speaker": "大久保利通",
+          "text": "「……ほう。近江屋で斃れたはずの坂本殿が、よくぞ御無事でお戻りになられた」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "okubo_cold", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「大久保さん、単刀直入に言うき。小御所会議で徳川慶喜公に辞官納地を突きつけるとは何事じゃ！ それでは旧幕府の将兵が暴発し、内戦になる！」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": true },
+            { "id": "okubo_cold", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "大久保利通",
+          "text": "「……暴発して結構。いや、むしろ我らは徳川に剣を振るわせ、大坂から一掃する大義名分を求めているのです。貴殿の『八策』の理想論は、もはや邪魔でしかない」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "okubo_cold", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "西郷隆盛",
+          "text": "「一蔵どん、言葉が過ぎるぞ。……ばってん龍馬どん、大久保の言う通りじゃ。一度大きく血を流さねば、三百年の武士の世は真に終わりゃせん」",
+          "sprites": [
+            { "id": "okubo_cold", "pos": "left", "active": false },
+            { "id": "saigo_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「（……これが薩摩の本音か。ならばわしは直接大坂へ下り、慶喜公に暴発を止めさせるしかない！）」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": true },
+            { "id": "saigo_normal", "pos": "right", "active": false }
+          ]
+        }
+      ],
+      "next": "routeA_02"
+    },
+    "routeA_02": {
+      "chapter": "維新篇・二",
+      "title": "不動堂村の白刃",
+      "location": "慶応三年 十二月十日 夜 ― 京・不動堂村の路地",
+      "bg": "bg_fudodo_alley",
+      "bgm": "shinsengumi_blade",
+      "effect": "moonlight",
+      "ambient": "none",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "大坂へ向かうため京の南端・不動堂村を抜けていた夜、冷たい月光の下に一人の男が立ち塞がった。"
+        },
+        {
+          "speaker": "土方歳三",
+          "text": "「……まさかとは思ったが、本当に生きてやがったな、坂本龍馬」",
+          "se": "sword_slash",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "hijikata_combat", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "新撰組副長・土方歳三。伊東甲子太郎らの粛清と薩長の挑発が重なる中、その双眸は氷のように研ぎ澄まされた殺気を放っていた。"
+        },
+        {
+          "speaker": "陸奥宗光",
+          "text": "「先生、お下がりを！ 奴は新撰組の鬼副長、話の通じる相手ではありません！」",
+          "sprites": [
+            { "id": "mutsu_serious", "pos": "left", "active": true },
+            { "id": "hijikata_combat", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "土方歳三",
+          "text": "「貴様が将軍家に大政を返上させたせいで、京の治安も、俺たちの忠義の拠り所もすべて崩れた。薩長に利用されるだけの腑抜けめ……ここで斬る！」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "hijikata_combat", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「待て、土方さん。あんたらの忠義を笑う気はない。……だが、今ここで俺を斬れば、あんたら新撰組も徳川も、薩長の罠に嵌まって皆殺しにされるぞ！」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": true },
+            { "id": "hijikata_combat", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "抜かれた和泉守兼定の切っ先が喉元へ迫る。龍馬は腰と懐に手を掛けた。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "懐の拳銃を石畳に放り投げ、丸腰で土方の目を見据えて説得する",
+          "sub": "武器を捨てて誠意を証明し、幕臣の誇りを認める道（伏線フラグ獲得）",
+          "target": "routeA_03",
+          "set_flag": "gained_hijikata_respect"
+        },
+        {
+          "label": "拳銃を抜いて地面へ威嚇発砲し、煙に紛れて陸奥と突破する",
+          "sub": "確実な脱出を優先するが、新撰組との遺恨が決定的に深まる",
+          "target": "routeA_03"
+        }
+      ]
+    },
+    "routeA_03": {
+      "chapter": "維新篇・三",
+      "title": "黒書院の孤城",
+      "location": "慶応三年 十二月十八日 ― 大坂城・黒書院",
+      "bg": "bg_osaka_castle_hall",
+      "bgm": "castle_negotiation",
+      "effect": "dust",
+      "ambient": "none",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "数日後、勝海舟の仲介を得て大坂城の黒書院へ通された龍馬の前に、前将軍・徳川慶喜が座していた。"
+        },
+        {
+          "speaker": "勝海舟",
+          "text": "「上様、こいつは近江屋から這い出てきた私の弟子、坂本龍馬でございます。……薩長は江戸でも浪人どもに火付け強盗をさせ、幕府を挑発しておりますぜ」",
+          "sprites": [
+            { "id": "katsu_normal", "pos": "left", "active": true },
+            { "id": "keiki_normal", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "徳川慶喜",
+          "text": "「坂本か。……城内の会津・桑名の兵は薩摩を討つべしと沸き立っている。わしがどれほど抑えても、このままでは抑えが効かぬ」",
+          "sprites": [
+            { "id": "katsu_normal", "pos": "left", "active": false },
+            { "id": "keiki_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「上様、そこを堪えていただきたいのです！ 今、軍を率いて上京すれば、大久保らの思惑通り『朝敵』の汚名を着せられます！」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": true },
+            { "id": "keiki_normal", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "徳川慶喜",
+          "text": "「……では、ただ黙って薩長に踏み躙られるのを待てと言うのか。三百年続いた徳川家と、命を懸ける家臣たちにどう顔向けしろと」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "keiki_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「朝敵にさえならねば、この龍馬が必ず上様の御席を新政府の議会に確保します。……勝先生、お力を貸してください！」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": true },
+            { "id": "keiki_normal", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "勝海舟",
+          "text": "「へっ、勝手なことばかり言いやがる。……だが上様、この男の言う通り、ここで一戦交えりゃ喜ぶのは外人どもだけでございますよ」",
+          "sprites": [
+            { "id": "katsu_normal", "pos": "left", "active": true },
+            { "id": "keiki_normal", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "徳川慶喜",
+          "text": "「……分かった。三日間だけ待とう。その間に薩長から開戦の刃を引かせてみせよ、坂本龍馬」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "keiki_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "慶喜から預かった譲歩の親書を懐に、龍馬は年の瀬の澱川を遡り、薩長軍の前線本陣へと急いだ。"
+        }
+      ],
+      "next": "routeA_04"
+    },
+    "routeA_04": {
+      "chapter": "維新篇・四",
+      "title": "硝煙前夜の思想戦",
+      "location": "慶応四年 正月二日 夜 ― 淀川河畔・薩長本陣",
+      "bg": "bg_yodogawa_camp",
+      "bgm": "toba_standoff",
+      "effect": "rain",
+      "ambient": "rain",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "慶応四年正月二日の夜。冷たい雨の中、大坂から進出した旧幕府軍の兵と向かい合う淀川河畔の薩長本陣で、龍馬は大久保・西郷と再び対峙した。"
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「慶喜公は武装を解き、開城して公議政体へ合流する用意があると書いておる！ もう戦う理由はないはずじゃ、大久保さん！」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": true },
+            { "id": "okubo_normal", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "大久保利通",
+          "text": "「……甘い、甘すぎるぞ坂本！ 諸侯の寄せ集め議会など、英仏の艦隊が来れば一日で瓦解する。今この国に必要なのは、あらゆる旧弊を焼き払う鉄の統一政権だ」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "okubo_cold", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "大久保利通",
+          "text": "「中途半端な妥協で徳川を残せば、十年後に必ず国の足を引っ張る。ここで徹底的に叩き潰すことこそが、百年後の日本を救うのだ！」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "okubo_cold", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "西郷隆盛",
+          "text": "「……龍馬どん。わしも昔のお前と語り合った日が懐かしか。ばってん一蔵どんの言う通り、誰かが悪鬼となって血を被らねばならん夜もある」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "saigo_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "おりょう",
+          "text": "「そんなの……あんまりです！ 龍馬さんは、中岡さんの血を見てまで戦を止めに来たのに……！」",
+          "sprites": [
+            { "id": "oryo_worried", "pos": "left", "active": true },
+            { "id": "okubo_cold", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "大久保利通",
+          "text": "「……政治に感傷は要らぬ。さあ坂本、貴殿の言葉で私の覚悟を覆してみせよ」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "okubo_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "篝火に照らされた大久保の瞳は、私欲ではなく冷徹な国家観に貫かれていた。龍馬は深呼吸し、言葉を紡ぐ。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "「強い中央国家が要るのは認める。だが友の血で築いた国は必ず内側から腐る」と問い返す",
+          "sub": "大久保のリアリズムを受け止めた上で、武力専制の危うさを突きつける（伏線フラグ獲得）",
+          "target": "routeA_05",
+          "set_flag": "understood_okubo"
+        },
+        {
+          "label": "「貴様らは結局、徳川に代わる第二の幕府を薩長で作りたいだけだ！」と断罪する",
+          "sub": "大久保の理想を否定し、藩閥との決裂が避けられなくなる",
+          "target": "routeA_05"
+        }
+      ]
+    },
+    "routeA_05": {
+      "chapter": "維新篇・五",
+      "title": "鳥羽街道の暁",
+      "location": "慶応四年 正月三日 暁 ― 鳥羽街道・最前線",
+      "bg": "bg_toba_mist",
+      "bgm": "toba_standoff",
+      "effect": "mist",
+      "ambient": "none",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "慶応四年正月三日、夜明け。濃霧の鳥羽街道では、数万の旧幕府軍と薩長軍の砲列が、互いに引き金へ指を掛けたまま睨み合っていた。"
+        },
+        {
+          "speaker": "陸奥宗光",
+          "text": "「先生！ 前線の部隊は一触即発です。あと数分で誰かが発砲すれば、戊辰の内戦が幕を開けます！」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "mutsu_serious", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "おりょう",
+          "text": "「龍馬さん……あなたはどうなさるおつもりですか。わたくしは、どこまでもお供します」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "oryo_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「……近江屋で慎太郎から預かったこの命、どう使い切るか。今、この場で決めるき」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": true },
+            { "id": "mutsu_serious", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "霧の向こうから響く進軍太鼓。歴史の歯車が砕けるか、新たな軌道へ乗るか――最後の選択の時が来た。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "海援隊と薩摩の反対派を実力で押さえ込み、大議長として強権的な近代統一を断行する",
+          "sub": "内戦は防ぐが、かつての同志とも袂を分かち独裁の道へ（強権エンド）",
+          "target": "end_01"
+        },
+        {
+          "label": "「血を好む政治屋どもに未来は任せた」と政界を去り、おりょうと船で世界へ出る",
+          "sub": "日本の政争から身を引き、海の向こうの自由を求める（ロマンエンド）",
+          "target": "end_02"
+        },
+        {
+          "label": "土方の新撰組に前線を鎮めさせ、大久保・慶喜・西郷を同じ議席に座らせる",
+          "sub": "【真ルート】敵味方の誇りと現実を束ね、無血の立憲議会を創る（要：土方と大久保の理解）",
+          "target": "end_05_true",
+          "require_flags": ["gained_hijikata_respect", "understood_okubo"]
+        }
+      ]
+    },
+    "end_01": {
+      "chapter": "終幕",
+      "title": "鉄腕の大議長",
+      "location": "明治四年 ― 東京・新政府大議事堂",
+      "bg": "bg_osaka_castle_hall",
+      "bgm": "ending_iron_chair",
+      "effect": "moonlight",
+      "ambient": "none",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "鳥羽の陣で俺は海援隊と勝先生の艦隊を動かし、開戦派の薩長将校も旧幕強硬派も問答無用で武装解除させた。逆らう大久保は幽閉し、西郷も郷里へ退けた。",
+          "se": "cannon_fire",
+          "sprites": []
+        },
+        {
+          "speaker": "",
+          "text": "明治四年、俺は廃藩置県を一日で断行し、軍も法もすべてを握る『大議長』となった。戦乱の血は流れなかった。だが――"
+        },
+        {
+          "speaker": "陸奥宗光",
+          "text": "「……先生。閣議の議案はすべて承認されました。反対を唱える者は、この国に一人もおりません」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "mutsu_serious", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「そうか。……陽之助、おりょうは今日、横浜から土佐へ帰ったのか」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": true },
+            { "id": "mutsu_serious", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "冷たい月光が差し込む新議事堂の玉座。国は確かに近代化した。だが、かつて笑い合った仲間も、慎太郎と夢見た自由な語らいも、この鉄の玉座にはもう二度と戻らなかった。",
+          "bg": "cg_end_01",
+          "sprites": []
+        }
+      ],
+      "ending": {
+        "id": "END_1",
+        "number": "壱",
+        "title": "鉄腕の大議長",
+        "subtitle": "【強権エンド】藩閥を力ずくで解体し、孤独な絶対権力で近代日本を統べた結末",
+        "cg": "cg_end_01"
+      }
+    },
+    "end_02": {
+      "chapter": "終幕",
+      "title": "蒼海の海援隊",
+      "location": "明治元年 ― 長崎港・大型蒸気船",
+      "bg": "bg_nagasaki_pier",
+      "bgm": "ending_voyage",
+      "effect": "sunbeams",
+      "ambient": "ocean",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "鳥羽の霧の中で俺は悟った。新しい時代を力で奪い合う政治の泥沼は、俺が近江屋で命を拾ってまで追い求めた夢ではない。",
+          "se": "steam_whistle",
+          "sprites": []
+        },
+        {
+          "speaker": "",
+          "text": "俺は『坂本龍馬』の政治的立場をすべて大久保と陸奥へ譲り、残った私財と海援隊の船員を率いて長崎から外洋へと漕ぎ出した。"
+        },
+        {
+          "speaker": "おりょう",
+          "text": "「龍馬さん！ 朝日が昇ってきますよ。あんなに大きな水平線、初めて見ました！」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "oryo_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「はっはっは！ 狭苦しい島国の喧嘩は連中に任せておけ。わしらの戦場は、あの海の向こうにある世界じゃ！」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": true },
+            { "id": "oryo_normal", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "黒煙を上げて外洋へ突き進む蒸気船の船首で、近江屋から生き延びた風雲児は、潮風を浴びながら誰よりも自由に笑っていた。",
+          "bg": "cg_end_02",
+          "flash": "white",
+          "sprites": []
+        }
+      ],
+      "ending": {
+        "id": "END_2",
+        "number": "弐",
+        "title": "蒼海の海援隊",
+        "subtitle": "【ロマンエンド】日本の政争を離れ、蒸気船で世界の海へ漕ぎ出した自由の航路",
+        "cg": "cg_end_02"
+      }
+    },
+    "end_05_true": {
+      "chapter": "真・終幕",
+      "title": "船中八策の夜明け",
+      "location": "慶応四年 正月三日 暁 ― 鳥羽街道・最前線",
+      "bg": "bg_toba_mist",
+      "bgm": "toba_standoff",
+      "effect": "mist",
+      "ambient": "none",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "まさに薩長の前線が発砲しようとしたその瞬間、街道の脇道から一隊の騎馬武者が霧を割って躍り出た。"
+        },
+        {
+          "speaker": "土方歳三",
+          "text": "「動くな！ 旧幕府軍も薩長も、砲門を下ろせ！ ……前将軍・慶喜公の直書により、この街道は俺たち新撰組が預かる！」",
+          "se": "armor_march",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "hijikata_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "大久保利通",
+          "text": "「なっ……！ 貴様、新撰組の土方か！？ 坂本、これが貴様の言った『血を流さぬ手立て』か！」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "okubo_cold", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「そうだ、大久保さん。あんたが求めた強い近代国家は、内戦で兵と金を使い果たさずとも創れる。――慶喜公も、西郷さんも、土方さんも、みんな同じ日本の宝じゃ！」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": true },
+            { "id": "okubo_cold", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "西郷隆盛",
+          "text": "「……はっはっは。見事なもんじゃ、一蔵どん。わしら、龍馬どんの掌の上で踊らされたようじゃな。――全軍、銃を下ろせ！」",
+          "sprites": [
+            { "id": "okubo_normal", "pos": "left", "active": false },
+            { "id": "saigo_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "大久保利通",
+          "text": "「……くそっ。だが坂本、その代わり、法制と内閣の実務は私が一切の妥協なく引き受けるぞ。甘えは一切許さぬ」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "okubo_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "鳥羽の霧が晴れ、一発の銃声も鳴らぬまま歴史の危機は越えられた。大坂城も江戸城も血を見ることなく開城され、日本は公議政体への歩みを始めた。"
+        },
+        {
+          "speaker": "",
+          "text": "――それから五年後。春の陽光が降り注ぐ東京湾沿いの新議事堂バルコニー。",
+          "location": "明治六年 春 ― 東京・新議事堂バルコニー",
+          "bg": "bg_nagasaki_pier",
+          "bgm": "ending_voyage",
+          "effect": "sunbeams",
+          "ambient": "ocean",
+          "se": "temple_bell",
+          "flash": "white",
+          "sprites": []
+        },
+        {
+          "speaker": "",
+          "text": "大久保利通は内務卿として全国に法と鉄道を敷き、西郷隆盛は陸軍と士族の橋渡し役を務め、徳川慶喜もまた上院議長の一人として冷静な助言を送っている。"
+        },
+        {
+          "speaker": "",
+          "text": "そして治安維持を担う新警察の頭目となった土方歳三と、海援商船団を率いる陸奥宗光が、列強の外交官たちと対等に渡り合っていた。"
+        },
+        {
+          "speaker": "陸奥宗光",
+          "text": "「先生。大久保卿、西郷殿、それに土方局長からも、春の条約改正会議の報告書が届いております」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "mutsu_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "おりょう",
+          "text": "「まあ、お堅いことばかりで龍馬さんが一番お忙しそうですね」",
+          "sprites": [
+            { "id": "ryoma_normal", "pos": "left", "active": false },
+            { "id": "oryo_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "俺はバルコニーの小さな卓へ進み、二つの盃に静かに酒を注いだ。一つは近江屋で俺を逃がして散った盟友・中岡慎太郎のために。もう一つは、あの夜に倒れた藤吉のために。",
+          "bg": "cg_end_05_true",
+          "flash": "white",
+          "sprites": []
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「見ちょるか、慎太郎。……『口先と紙切れ』で始まった八策は、敵も味方も一つに束ねて、今ほんまにこの国の憲法になったぞ」"
+        },
+        {
+          "speaker": "おりょう",
+          "text": "「……きっと、中岡さんも呆れながら笑っておいでですね」"
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「ああ。さあ陸奥、おりょう――落ち着いたら、今度こそ世界中の海を一緒に回ろうぜよ」"
+        },
+        {
+          "speaker": "",
+          "text": "東京湾を渡る春の潮風が、五年の歳月を越えた英雄たちの笑顔を包む。近江屋の闇を潜り抜けた坂本龍馬は、無血の夜明けをその手で手繰り寄せたのだった。"
+        }
+      ],
+      "ending": {
+        "id": "END_5_TRUE",
+        "number": "伍",
+        "title": "船中八策の夜明け",
+        "subtitle": "【真エンド】敵味方の誇りと現実を束ね、無血の議会政治と海援国家を築いた真の結末",
+        "cg": "cg_end_05_true"
+      }
+    },
+    "routeB_01": {
+      "chapter": "海援篇・一",
+      "title": "亡霊の商館",
+      "location": "慶応三年 十一月下旬 ― 長崎・グラバー邸",
+      "bg": "bg_glover_mansion",
+      "bgm": "nagasaki_harbor",
+      "effect": "dust",
+      "ambient": "none",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "海路で長崎へ潜伏した龍馬は、『坂本龍馬』の死亡届が出された新聞を手に、グラバー邸の応接間で静かに笑った。"
+        },
+        {
+          "speaker": "トーマス・グラバー",
+          "text": "「おや、死んだはずのミスター・サカモトがここにいるとはね。……それで、これからはどう動くつもりだい、サカモト……いや、サイタニさん？」",
+          "sprites": [
+            { "id": "ryoma_merchant", "pos": "left", "active": false },
+            { "id": "glover_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「『才谷梅太郎』じゃ。……死んだ人間は誰にも暗殺できんき。これからは武器と蒸気船と金脈のすべてを、このわしが裏から握る」",
+          "se": "pocket_watch",
+          "sprites": [
+            { "id": "ryoma_merchant", "pos": "left", "active": true },
+            { "id": "glover_normal", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "陸奥宗光",
+          "text": "「大久保も西郷も、龍馬が死んだと信じて全面戦争へ突き進んでいます。我々が商館を抑えれば、新政府の首根っこすら掴めますな」",
+          "sprites": [
+            { "id": "ryoma_merchant", "pos": "left", "active": false },
+            { "id": "mutsu_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "おりょう",
+          "text": "「……龍馬さん。お命が助かったのは嬉しいけれど、その冷たい目の奥を見ていると、少し怖くなります……」",
+          "sprites": [
+            { "id": "ryoma_merchant", "pos": "left", "active": false },
+            { "id": "oryo_worried", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「心配するな、おりょう。理想を語るだけでは慎太郎を守れんかった。今度はもっと冷徹に、この国を動かしてやるき」",
+          "sprites": [
+            { "id": "ryoma_merchant", "pos": "left", "active": true },
+            { "id": "oryo_worried", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "ランプの灯りの下、懐中時計を握るその姿は、かつての熱血の志士ではなく、冷徹な海商『才谷梅太郎』そのものだった。"
+        }
+      ],
+      "next": "routeB_02"
+    },
+    "routeB_02": {
+      "chapter": "海援篇・二",
+      "title": "大浦波止場の密使",
+      "location": "慶応三年 十二月 ― 長崎・大浦の波止場",
+      "bg": "bg_nagasaki_pier",
+      "bgm": "kyoto_rain_tension",
+      "effect": "moonlight",
+      "ambient": "ocean",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "十二月の深夜、軍艦の商談を終えて波止場を歩いていた龍馬たちは、桟橋の陰で薩摩藩の追手に包囲された一団を目撃した。"
+        },
+        {
+          "speaker": "陸奥宗光",
+          "text": "「先生、あれは旧幕府海軍の密使と……護衛に付いているのは、新撰組の土方歳三ではありませんか！」",
+          "sprites": [
+            { "id": "ryoma_ronin", "pos": "left", "active": false },
+            { "id": "mutsu_serious", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "土方歳三",
+          "text": "「チッ、薩摩の犬どもが嗅ぎつけやがったか……！ 使者殿、海側の小舟まで下がれ！」",
+          "se": "sword_slash",
+          "sprites": [
+            { "id": "ryoma_ronin", "pos": "left", "active": false },
+            { "id": "hijikata_combat", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "数に劣る土方たちが追い詰められていく。だが今、龍馬は世間的には『死んだはずの男』だった。"
+        },
+        {
+          "speaker": "陸奥宗光",
+          "text": "「ここで手を出せば、才谷梅太郎の正体が薩摩に割れるかもしれません。いかがなさいますか」",
+          "sprites": [
+            { "id": "ryoma_ronin", "pos": "left", "active": false },
+            { "id": "mutsu_serious", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "波の音が静かに響く暗夜の波止場。龍馬は帽子を目深に被り、決断する。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "海援隊の荷船に偽装して薩摩の目を欺き、土方と密使を密かに逃がす",
+          "sub": "正体を明かさぬまま旧幕府側に恩を売り、後の北国での再会に繋がる（伏線フラグ獲得）",
+          "target": "routeB_03",
+          "set_flag": "shadow_aided_hijikata"
+        },
+        {
+          "label": "「死者が生者の戦に首を突っ込むな」と手を出さず立ち去る",
+          "sub": "徹底して正体を隠し通すが、旧幕臣との接点は失われる",
+          "target": "routeB_03"
+        }
+      ]
+    },
+    "routeB_03": {
+      "chapter": "海援篇・三",
+      "title": "砲声と算盤",
+      "location": "慶応四年 正月 ― 大坂・海援隊の秘密商館",
+      "bg": "bg_osaka_kaientai",
+      "bgm": "satsuma_intrigue",
+      "effect": "dust",
+      "ambient": "none",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "慶応四年正月、鳥羽・伏見でついに戊辰戦争の火蓋が切られた。戦火が東へ広がるにつれ、才谷梅太郎の商館には莫大な金が流れ込んだ。"
+        },
+        {
+          "speaker": "陸奥宗光",
+          "text": "「先生、薩長軍へのライフル銃と輸送船の手配が完了しました。一方で旧幕側への米の融通も倍額で契約済みです」",
+          "se": "abacus_coins",
+          "sprites": [
+            { "id": "ryoma_merchant", "pos": "left", "active": false },
+            { "id": "mutsu_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「うむ。戦が長引けば長引くほど、薩長も幕府もわしの船と金に頭を下げるしかなくなる。……まるで、日本中を掌で転がしちょるようじゃな」",
+          "sprites": [
+            { "id": "ryoma_merchant", "pos": "left", "active": true },
+            { "id": "mutsu_normal", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "おりょう",
+          "text": "「龍馬さん……もうおやめになってください！ あんたは人の命を金に換えるために近江屋を生き延びたのですか！？」",
+          "sprites": [
+            { "id": "ryoma_merchant", "pos": "left", "active": false },
+            { "id": "oryo_worried", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「……綺麗事だけで国が守れるなら、慎太郎は死なんかったぜよ、おりょう」",
+          "sprites": [
+            { "id": "ryoma_merchant", "pos": "left", "active": true },
+            { "id": "oryo_worried", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "おりょうは悲しげに目を伏せて部屋を去った。帳簿の上の数字は膨れ上がるが、かつて龍馬が持っていた温かな熱は、少しずつ冷え固まっていった。"
+        },
+        {
+          "speaker": "",
+          "text": "そして季節は巡り明治二年春――戦火はついに北の果て、蝦夷地・箱館へと辿り着いていた。"
+        }
+      ],
+      "next": "routeB_04"
+    },
+    "routeB_04": {
+      "chapter": "海援篇・四",
+      "title": "北溟の雪と新政府の闇",
+      "location": "明治二年 四月 ― 蝦夷・箱館の酒場",
+      "bg": "bg_hakodate_tavern",
+      "bgm": "hakodate_snow",
+      "effect": "snow",
+      "ambient": "none",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "明治二年四月。雪が舞う蝦夷地・箱館の港では、五稜郭に立て籠もった旧幕府軍を追い詰めるべく、新政府軍の艦隊が集結しつつあった。"
+        },
+        {
+          "speaker": "陸奥宗光",
+          "text": "「先生、新政府は旧幕臣の助命を反故にし、大久保卿の主導で徹底した薩長藩閥の専制体制を敷き始めています。……我々の商社にさえ規制を掛けてきました」",
+          "sprites": [
+            { "id": "ryoma_ronin", "pos": "left", "active": false },
+            { "id": "mutsu_serious", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「ふん。幕府を倒して、結局やることは徳川と同じ専制か。……大久保め、血を流した挙げ句に自分の首を絞めおるわ」",
+          "sprites": [
+            { "id": "ryoma_ronin", "pos": "left", "active": true },
+            { "id": "mutsu_serious", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "陸奥宗光",
+          "text": "「だからこそ、我々『才谷商会』が政府の外交と軍需を一手に握り、裏から牙を抜くのです。……まさか今さら、敗軍の将に同情なさるおつもりでは？」",
+          "sprites": [
+            { "id": "ryoma_ronin", "pos": "left", "active": false },
+            { "id": "mutsu_serious", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「……いや。だが、この箱館で命を燃やし尽くそうとしている奴らの顔を見ると、胸の奥が疼くのも事実じゃ」",
+          "sprites": [
+            { "id": "ryoma_ronin", "pos": "left", "active": true },
+            { "id": "mutsu_serious", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "酒場の奥で杯を傾ける敗残の幕臣たちは、もはや勝算がないと知りながらも、最後の誇りのために五稜郭へ戻ろうとしていた。"
+        },
+        {
+          "speaker": "",
+          "text": "おりょうが「もう充分です、横浜へ戻りましょう」と袖を引く中、龍馬は外の雪景色を見つめていた。"
+        },
+        {
+          "speaker": "",
+          "text": "その時、吹雪の戸口から外套を被った一人の男が静かに歩み寄り、龍馬の横に立ち止まった。",
+          "require_flag": "shadow_aided_hijikata"
+        },
+        {
+          "speaker": "土方歳三",
+          "text": "「……長崎の大浦の波止場では世話になったな。あの背格好と拳銃の癖……あんた、本当は誰だか見当はついてるぜ、海商の旦那」",
+          "require_flag": "shadow_aided_hijikata",
+          "sprites": [
+            { "id": "ryoma_ronin", "pos": "left", "active": false },
+            { "id": "hijikata_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「……あんたも無茶をするのう、土方さん。もうすぐ政府の甲鉄艦が来る。……死に急ぐなよ」",
+          "require_flag": "shadow_aided_hijikata",
+          "sprites": [
+            { "id": "ryoma_ronin", "pos": "left", "active": true },
+            { "id": "hijikata_normal", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "土方は短く鼻で笑うと、雪の中へ消えていった。背中に残ったのは、誇りを貫く者の静かな気迫だった。",
+          "require_flag": "shadow_aided_hijikata",
+          "sprites": []
+        }
+      ],
+      "next": "routeB_05"
+    },
+    "routeB_05": {
+      "chapter": "海援篇・五",
+      "title": "雪夜の桟橋",
+      "location": "明治二年 五月 ― 蝦夷・箱館の桟橋",
+      "bg": "bg_hakodate_tavern",
+      "bgm": "hakodate_snow",
+      "effect": "snow",
+      "ambient": "ocean",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "五稜郭総攻撃の前夜。沖合に政府軍の黒煙が見える箱館の桟橋で、龍馬は懐の拳銃と『才谷梅太郎』の商館印を交互に見つめた。"
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「……このまま影の海商として生き続けるか。それとも、もう一度『坂本龍馬』を名乗ってあの砦へ飛び込むか」",
+          "sprites": [
+            { "id": "ryoma_ronin", "pos": "left", "active": true },
+            { "id": "mutsu_serious", "pos": "right", "active": false }
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "「坂本龍馬は近江屋で死んだ」。才谷梅太郎として横浜・世界から新政府を操る",
+          "sub": "名を捨てた冷徹な海商王として、日本の財政と外交を影から握り続ける（知略エンド）",
+          "target": "end_03"
+        },
+        {
+          "label": "薩長の専横を許せず、再び「坂本龍馬」を名乗って旧幕府軍と共に五稜郭へ向かう",
+          "sub": "時代の敗者たちの意地に身を投じ、北の砲火に散る（悲劇エンド）",
+          "target": "end_04"
+        }
+      ]
+    },
+    "end_03": {
+      "chapter": "終幕",
+      "title": "影の海商王",
+      "location": "明治六年 ― 横浜・才谷商会執務室",
+      "bg": "bg_glover_mansion",
+      "bgm": "ending_tragedy",
+      "effect": "dust",
+      "ambient": "none",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "あの日、俺は箱館の雪の中に『坂本龍馬』という未練をすべて置き去りにした。横浜へ戻った俺は、グラバーと組んでアジア最大の海運・貿易財閥を築き上げた。",
+          "se": "abacus_coins",
+          "sprites": []
+        },
+        {
+          "speaker": "陸奥宗光",
+          "text": "「旦那様。東京の大久保卿より急使が参っております。『次の鉄道敷設と艦隊増強のため、才谷商会よりさらなる外債の仲介を願いたい』とのことです」",
+          "sprites": [
+            { "id": "ryoma_merchant", "pos": "left", "active": false },
+            { "id": "mutsu_normal", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「ふっ、政府の連中は自分たちが天下を取ったつもりで、金も船も俺の掌の上か。――伝えてやれ、海運の利権をすべて寄越すなら融通してやろう、とな」",
+          "sprites": [
+            { "id": "ryoma_merchant", "pos": "left", "active": true },
+            { "id": "mutsu_normal", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "歴史書には『坂本龍馬は慶応三年に暗殺された』と記され続けるだろう。だがその裏で日本の海と富の糸を引き続けたのは、死んだはずの『影の海商王』だった。",
+          "bg": "cg_end_03",
+          "sprites": []
+        }
+      ],
+      "ending": {
+        "id": "END_3",
+        "number": "参",
+        "title": "影の海商王",
+        "subtitle": "【知略エンド】名を捨てた海商「才谷梅太郎」として、富と外交で新政府を裏から操る黒幕",
+        "cg": "cg_end_03"
+      }
+    },
+    "end_04": {
+      "chapter": "終幕",
+      "title": "五稜郭の残照",
+      "location": "明治二年 五月十一日 ― 蝦夷・五稜郭前線",
+      "bg": "bg_hakodate_tavern",
+      "bgm": "ending_tragedy",
+      "effect": "embers",
+      "ambient": "none",
+      "lines": [
+        {
+          "speaker": "",
+          "text": "俺は『坂本龍馬』の紋付に着替え、五稜郭の砲火の中へ馬を走らせた。薩長の新政府軍は『逆賊に与した偽龍馬を討て』と叫び、一斉に砲門を開いた。",
+          "se": "cannon_fire",
+          "shake": true,
+          "sprites": []
+        },
+        {
+          "speaker": "土方歳三",
+          "text": "「馬鹿野郎……！ てめえは海の上で生き残っていればよかったものを、わざわざ負け戦に首を突っ込みやがって！」",
+          "sprites": [
+            { "id": "ryoma_wounded", "pos": "left", "active": false },
+            { "id": "hijikata_combat", "pos": "right", "active": true }
+          ]
+        },
+        {
+          "speaker": "坂本龍馬",
+          "text": "「はっはっは！ 勝てる戦ばかり探すのが嫌になったき！ ……土方さん、ここを抜けたら一杯奢ってくれや！」",
+          "sprites": [
+            { "id": "ryoma_wounded", "pos": "left", "active": true },
+            { "id": "hijikata_combat", "pos": "right", "active": false }
+          ]
+        },
+        {
+          "speaker": "",
+          "text": "雪と硝煙が舞う箱館の一本木関門。かつて京で刃を向け合った二人の男は、今や背中合わせに銃と刀を振るい、押し寄せる政府軍の大群を迎え撃つ。"
+        },
+        {
+          "speaker": "",
+          "text": "轟音と共に飛来した銃弾が胸を貫いた瞬間、不思議と心は晴れやかだった。近江屋から一年半――坂本龍馬は、己の信じた意地のままに北の空へ散った。",
+          "bg": "cg_end_04",
+          "se": "gun_volley",
+          "shake": true,
+          "flash": "red",
+          "sprites": []
+        }
+      ],
+      "ending": {
+        "id": "END_4",
+        "number": "肆",
+        "title": "五稜郭の残照",
+        "subtitle": "【悲劇エンド】薩長専制に抗い、旧幕軍・土方歳三と共に北の凍土へ散った終焉",
+        "cg": "cg_end_04"
+      }
+    }
+  }
+}

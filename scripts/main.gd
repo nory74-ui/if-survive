@@ -1198,6 +1198,8 @@ func _load_episode_data(ep_info: Dictionary) -> bool:
 	_current_episode = ep_info.duplicate(true)
 	_current_episode_id = str(_current_episode.get("id", SaveStore.DEFAULT_EPISODE_ID))
 	_current_episode_dir = str(_current_episode.get("dir", "res://episodes/01_nobunaga"))
+	_current_bgm_id = ""
+	_current_bg_id = ""
 	_save_store.set_active_episode(_current_episode_id)
 	_unlocked_endings = _save_store.unlocked_endings
 
@@ -1210,11 +1212,17 @@ func _load_episode_data(ep_info: Dictionary) -> bool:
 	_scenes = _scenario_data.get("scenes", {})
 	_version_label.text = "Ver %s" % str(_meta.get("version", "1.0.0"))
 
+	if _title_backdrop != null:
+		_title_backdrop.accent_color = Color(str(_current_episode.get("accent_color", "#9E1B1B")))
+		_title_backdrop.queue_redraw()
+
 	if _prelude_tag != null:
 		var yr := str(_current_episode.get("year", ""))
 		var prot := str(_current_episode.get("protagonist", ""))
 		if _current_episode_id == "01_nobunaga":
 			_prelude_tag.text = "天正十年 六月二日 黎明 ― 織田信長 生存異聞"
+		elif _current_episode_id == "02_ryoma":
+			_prelude_tag.text = "慶応三年 十一月十五日 夜 ― 坂本龍馬 生存異聞"
 		else:
 			_prelude_tag.text = "%s ― %s 生存異聞" % [yr, prot]
 		_prelude_tag.offset_left = 260.0
@@ -2286,6 +2294,36 @@ func _apply_speaker_style(speaker: String, instant: bool = false) -> void:
 	elif speaker.contains("家康"):
 		bar_col = Color("4A8B6F")
 		name_col = Color("D6F0E3")
+	elif speaker.contains("龍馬") or speaker.contains("才谷"):
+		bar_col = Color("4DB2CC")
+		name_col = Color("EBF7FA")
+	elif speaker.contains("慎太郎") or speaker.contains("中岡"):
+		bar_col = Color("4A9A6E")
+		name_col = Color("D8F2E2")
+	elif speaker.contains("宗光") or speaker.contains("陸奥"):
+		bar_col = Color("6B7AC9")
+		name_col = Color("E2E6FA")
+	elif speaker.contains("おりょう"):
+		bar_col = Color("C85A6E")
+		name_col = Color("FADEE4")
+	elif speaker.contains("土方") or speaker.contains("歳三"):
+		bar_col = Color("3A8FA6")
+		name_col = Color("D6F0F7")
+	elif speaker.contains("大久保") or speaker.contains("利通"):
+		bar_col = Color("8565B5")
+		name_col = Color("EAE0FA")
+	elif speaker.contains("西郷") or speaker.contains("隆盛"):
+		bar_col = Color("C97848")
+		name_col = Color("F7E3D4")
+	elif speaker.contains("勝") or speaker.contains("海舟"):
+		bar_col = Color("C89B45")
+		name_col = Color("F7EBC8")
+	elif speaker.contains("慶喜"):
+		bar_col = Color("5273B8")
+		name_col = Color("DCE6FA")
+	elif speaker.contains("グラバー"):
+		bar_col = Color("A8885A")
+		name_col = Color("F2E8D8")
 	else:
 		bar_col = COLOR_GOLD
 		name_col = COLOR_PAPER
@@ -2677,6 +2715,10 @@ func _apply_vignette_mood(effect_name: String, scene_id: String, instant: bool =
 			edge = Color(0.06, 0.04, 0.03, 0.46)
 			glow = Color(0.55, 0.28, 0.08, 0.08)
 			strength = 0.44
+		"snow":
+			edge = Color(0.03, 0.05, 0.09, 0.50)
+			glow = Color(0.60, 0.72, 0.88, 0.08)
+			strength = 0.48
 	if scene_id == "end_04":
 		strength = 0.54
 
@@ -4553,6 +4595,7 @@ class KamonEmblemView extends Control:
 class TitleBackdropView extends Control:
 	var crest_center_ratio: Vector2 = Vector2(0.76, 0.46)
 	var crest_radius: float = 330.0
+	var accent_color: Color = Color("9E1B1B")
 	var _anim_t: float = 0.0
 
 	func _process(delta: float) -> void:
@@ -4565,20 +4608,26 @@ class TitleBackdropView extends Control:
 		var w := size.x
 		var h := size.y
 		var pulse := 0.85 + 0.15 * sin(_anim_t * 1.4)
-		# 漆黒ベースから下部の紅の残照へ
+		var horizon_col := Color(
+			clampf(accent_color.r * 0.45 * pulse, 0.02, 0.45),
+			clampf(accent_color.g * 0.45 * pulse, 0.02, 0.45),
+			clampf(accent_color.b * 0.45 * pulse, 0.03, 0.45),
+			1.0
+		)
+		# 漆黒ベースから下部のエピソード残照へ
 		draw_polygon(
 			PackedVector2Array([Vector2(0, 0), Vector2(w, 0), Vector2(w, h), Vector2(0, h)]),
 			PackedColorArray([
 				Color("0B0B0E"),
 				Color("0E0B10"),
-				Color(0.28 * pulse, 0.04, 0.05, 1.0),
+				horizon_col,
 				Color("0B0B0E"),
 			])
 		)
 		# 家紋風二重金輪（呼吸する残照と回転する繊細な飾り弧）
 		var crest_center := Vector2(w * crest_center_ratio.x, h * crest_center_ratio.y)
 		var r_breathe := crest_radius + sin(_anim_t * 0.9) * 4.5
-		draw_circle(crest_center, r_breathe, Color(0.62, 0.11, 0.11, 0.095 * pulse))
+		draw_circle(crest_center, r_breathe, Color(accent_color.r, accent_color.g, accent_color.b, 0.11 * pulse))
 		draw_arc(crest_center, r_breathe, 0.0, TAU, 96, Color(0.784, 0.659, 0.42, 0.22 * pulse), 2.2, true)
 		draw_arc(crest_center, r_breathe - 21.0, _anim_t * 0.18, _anim_t * 0.18 + PI * 1.35, 64, Color(0.784, 0.659, 0.42, 0.14), 1.6, true)
 		draw_arc(crest_center, r_breathe - 38.0, -_anim_t * 0.12, -_anim_t * 0.12 + PI * 0.90, 48, Color(0.784, 0.659, 0.42, 0.08), 1.2, true)
@@ -4634,6 +4683,42 @@ class FallbackBgView extends Control:
 				top_col = Color("08090F")
 				mid_col = Color("141926")
 				bot_col = Color("2C1B18")
+			"bg_omiya_room":
+				top_col = Color("0A090E")
+				mid_col = Color("1A1513")
+				bot_col = Color("322319")
+			"bg_omiya_ambush":
+				top_col = Color("12080A")
+				mid_col = Color("2B1112")
+				bot_col = Color("4A1816")
+			"bg_takasegawa_rain", "bg_fudodo_alley":
+				top_col = Color("080D14")
+				mid_col = Color("121F2B")
+				bot_col = Color("1E323D")
+			"bg_kamogawa_mist", "bg_toba_mist":
+				top_col = Color("0C1318")
+				mid_col = Color("1C2B33")
+				bot_col = Color("2D3E45")
+			"bg_satsuma_estate", "bg_osaka_castle_hall":
+				top_col = Color("0C0B12")
+				mid_col = Color("1B1928")
+				bot_col = Color("2E281F")
+			"bg_yodogawa_camp":
+				top_col = Color("0A0C12")
+				mid_col = Color("191E29")
+				bot_col = Color("36221B")
+			"bg_glover_mansion", "bg_osaka_kaientai":
+				top_col = Color("0E0B0A")
+				mid_col = Color("1F1915")
+				bot_col = Color("3A2C1D")
+			"bg_nagasaki_pier":
+				top_col = Color("08101A")
+				mid_col = Color("122536")
+				bot_col = Color("243B4A")
+			"bg_hakodate_tavern":
+				top_col = Color("0A101A")
+				mid_col = Color("172434")
+				bot_col = Color("283848")
 
 		# 上下2段グラデーション
 		draw_polygon(
@@ -4762,6 +4847,54 @@ class CharacterCardView extends Control:
 				char_name = "今井 宗久"
 				theme_color = Color("4A6656")
 				accent_color = Color("C2B084")
+			"ieyasu":
+				char_name = "徳川 家康"
+				theme_color = Color("4A8B6F")
+				accent_color = Color("D6F0E3")
+			"samurai":
+				char_name = "織田家臣"
+				theme_color = Color("555566")
+				accent_color = Color("C8A86B")
+			"ryoma":
+				char_name = "坂本 龍馬"
+				theme_color = Color("2E6B7E")
+				accent_color = Color("4DB2CC")
+			"nakaoka":
+				char_name = "中岡 慎太郎"
+				theme_color = Color("356E4E")
+				accent_color = Color("4A9A6E")
+			"mutsu":
+				char_name = "陸奥 宗光"
+				theme_color = Color("48538A")
+				accent_color = Color("6B7AC9")
+			"oryo":
+				char_name = "おりょう"
+				theme_color = Color("8F3B4B")
+				accent_color = Color("C85A6E")
+			"hijikata":
+				char_name = "土方 歳三"
+				theme_color = Color("2A6375")
+				accent_color = Color("3A8FA6")
+			"okubo":
+				char_name = "大久保 利通"
+				theme_color = Color("5B4282")
+				accent_color = Color("8565B5")
+			"saigo":
+				char_name = "西郷 隆盛"
+				theme_color = Color("8C4F2E")
+				accent_color = Color("C97848")
+			"katsu":
+				char_name = "勝 海舟"
+				theme_color = Color("8C6A2A")
+				accent_color = Color("C89B45")
+			"keiki":
+				char_name = "徳川 慶喜"
+				theme_color = Color("374E80")
+				accent_color = Color("5273B8")
+			"glover":
+				char_name = "グラバー"
+				theme_color = Color("6E5739")
+				accent_color = Color("A8885A")
 			_:
 				char_name = base
 				theme_color = Color("555566")
@@ -4830,7 +4963,7 @@ class CharacterCardView extends Control:
 				PackedVector2Array([Vector2(cx + 18, h * 0.58), Vector2(cx + 99, h * 0.46), Vector2(cx + 87, h * 0.68)]),
 				PackedColorArray([Color(accent_color.r, accent_color.g, accent_color.b, 0.65)])
 			)
-		elif variant_name == "broker":
+		elif variant_name == "broker" or variant_name == "merchant":
 			draw_arc(Vector2(cx + 57, h * 0.58), 19.5, 0.0, TAU, 24, Color(accent_color.r, accent_color.g, accent_color.b, 0.72), 2.7, true)
 			draw_arc(Vector2(cx + 78, h * 0.62), 16.5, 0.0, TAU, 24, Color(accent_color.r, accent_color.g, accent_color.b, 0.55), 2.4, true)
 		elif variant_name == "smile" or variant_name == "joy":
