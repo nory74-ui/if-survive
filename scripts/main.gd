@@ -2727,13 +2727,13 @@ func _apply_vignette_mood(effect_name: String, scene_id: String, instant: bool =
 			edge = edge.darkened(0.28)
 			glow.a *= 1.18
 			strength = clampf(strength + 0.14, 0.0, 0.68)
-		"suspense_discord":
+		"suspense_discord", "satsuma_intrigue", "toba_standoff":
 			edge = edge.lerp(Color(0.015, 0.025, 0.085, 0.60), 0.68)
 			strength = clampf(maxf(strength, 0.56), 0.0, 0.68)
-		"honnoji_flames":
+		"honnoji_flames", "omiya_ambush", "shinsengumi_blade":
 			glow = Color(maxf(glow.r, 0.72), 0.14, 0.04, maxf(glow.a, 0.16))
 			strength = maxf(strength, 0.52)
-		"dawn_hope":
+		"dawn_hope", "ending_voyage":
 			strength = maxf(strength - 0.06, 0.30)
 
 	_tween_vignette_to(edge, glow, strength, 0.0 if instant else 0.55)

@@ -99,32 +99,65 @@
           "speaker": "中岡慎太郎",
           "text": "「龍馬、いい加減に目を覚ませ。大政奉還は成ったが、薩長はもはや武力による倒幕しか見ておらん。口先と紙切れだけで二百六十年の徳川が倒れるものか」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "nakaoka_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "nakaoka_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_nakaoka_resolve"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「慎太郎、わしも阿呆ではないき。徳川の権力を丸裸にした上で、諸侯と賢才を集めた新しい議会を創る――それが一番血を流さずに済む道じゃ」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": true },
-            { "id": "nakaoka_normal", "pos": "right", "active": false }
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "nakaoka_normal",
+              "pos": "right",
+              "active": false
+            }
           ]
         },
         {
           "speaker": "中岡慎太郎",
           "text": "「だが大久保も西郷も、徳川を議席に座らせる気など毛頭ない。……それどころか、貴様の『公議政体論』そのものを邪魔者扱いし始めているぞ」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "nakaoka_normal", "pos": "right", "active": true }
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "nakaoka_normal",
+              "pos": "right",
+              "active": true
+            }
           ]
         },
         {
           "speaker": "坂本龍馬",
           "text": "「……それでも、同じ日本人同士が海を睨む前に殺し合うてはならん。黒船はもう、いつでもこの国の喉元に大砲を向けられる位置におるんじゃ」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": true },
-            { "id": "nakaoka_normal", "pos": "right", "active": false }
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "nakaoka_normal",
+              "pos": "right",
+              "active": false
+            }
           ]
         },
         {
@@ -137,8 +170,16 @@
           "se": "door_slam",
           "shake": true,
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "nakaoka_normal", "pos": "right", "active": true }
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "nakaoka_normal",
+              "pos": "right",
+              "active": true
+            }
           ]
         },
         {
@@ -146,9 +187,18 @@
           "text": "「しまった、見廻組か新撰組か……！ 慎太郎、刀は床の間じゃ！」",
           "se": "revolver_cock",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": true },
-            { "id": "nakaoka_normal", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "nakaoka_normal",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_nani"
         },
         {
           "speaker": "",
@@ -180,8 +230,16 @@
           "se": "sword_slash",
           "flash": "red",
           "sprites": [
-            { "id": "ryoma_wounded", "pos": "left", "active": true },
-            { "id": "nakaoka_wounded", "pos": "right", "active": false }
+            {
+              "id": "ryoma_wounded",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "nakaoka_wounded",
+              "pos": "right",
+              "active": false
+            }
           ]
         },
         {
@@ -194,25 +252,52 @@
           "se": "sword_slash",
           "shake": true,
           "sprites": [
-            { "id": "ryoma_wounded", "pos": "left", "active": false },
-            { "id": "nakaoka_wounded", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_wounded",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "nakaoka_wounded",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_nakaoka_dying"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「馬鹿を言うな、慎太郎！ お前を置いて逃げるわけにいくか！」",
           "sprites": [
-            { "id": "ryoma_wounded", "pos": "left", "active": true },
-            { "id": "nakaoka_wounded", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_wounded",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "nakaoka_wounded",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_rage"
         },
         {
           "speaker": "中岡慎太郎",
           "text": "「新国家の設計図はお前が生きねば消える！ 早く行け――龍馬ッ！」",
           "sprites": [
-            { "id": "ryoma_wounded", "pos": "left", "active": false },
-            { "id": "nakaoka_wounded", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_wounded",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "nakaoka_wounded",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_nakaoka_resolve"
         },
         {
           "speaker": "",
@@ -226,9 +311,18 @@
           "text": "「……必ず生き延びて、お前の分まで見届けるき！」",
           "se": "gunshot",
           "sprites": [
-            { "id": "ryoma_wounded", "pos": "left", "active": true },
-            { "id": "nakaoka_wounded", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_wounded",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "nakaoka_wounded",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_resolve"
         },
         {
           "speaker": "",
@@ -261,40 +355,83 @@
           "speaker": "おりょう",
           "text": "「龍馬さん！ 額が……！ しっかりしてください、今すぐ手当てを――」",
           "sprites": [
-            { "id": "ryoma_wounded", "pos": "left", "active": false },
-            { "id": "oryo_worried", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_wounded",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "oryo_worried",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_oryo_worried"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「わしは掠り傷じゃ。……それより慎太郎を診てやってくれ、頼む……！」",
           "sprites": [
-            { "id": "ryoma_wounded", "pos": "left", "active": true },
-            { "id": "oryo_worried", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_wounded",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "oryo_worried",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_quiet"
         },
         {
           "speaker": "陸奥宗光",
           "text": "「……駄目です、先生。中岡殿の傷は深すぎる。すでに脈が……」",
           "sprites": [
-            { "id": "mutsu_serious", "pos": "left", "active": true },
-            { "id": "nakaoka_wounded", "pos": "right", "active": false }
+            {
+              "id": "mutsu_serious",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "nakaoka_wounded",
+              "pos": "right",
+              "active": false
+            }
           ]
         },
         {
           "speaker": "中岡慎太郎",
           "text": "「龍馬……聞け。薩長はもう兵を京へ動かしている……。お前が死ねば、誰も連中の武力討幕を止められん……。だが、お前が生きていることを知れば、今度こそ新撰組も薩長も、本気で命を奪いに来るぞ……」",
           "sprites": [
-            { "id": "ryoma_wounded", "pos": "left", "active": false },
-            { "id": "nakaoka_wounded", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_wounded",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "nakaoka_wounded",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_nakaoka_dying"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「慎太郎……！」",
           "sprites": [
-            { "id": "ryoma_wounded", "pos": "left", "active": true },
-            { "id": "nakaoka_wounded", "pos": "right", "active": false }
+            {
+              "id": "ryoma_wounded",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "nakaoka_wounded",
+              "pos": "right",
+              "active": false
+            }
           ]
         },
         {
@@ -306,9 +443,18 @@
           "speaker": "陸奥宗光",
           "text": "「夜が明ければ、京中に『坂本龍馬、近江屋にて横死』の報が流れます。……先生、我々はどう動くべきですか」",
           "sprites": [
-            { "id": "ryoma_wounded", "pos": "left", "active": false },
-            { "id": "mutsu_serious", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_wounded",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "mutsu_serious",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_mutsu_calm"
         }
       ],
       "next": "pro_04"
@@ -330,16 +476,33 @@
           "speaker": "坂本龍馬",
           "text": "「……俺が死んだことになれば、薩長は遠慮なく王政復古のクーデターを起こし、徳川を挑発して日本を真っ二つの内戦へ叩き込むじゃろう」",
           "sprites": [
-            { "id": "ryoma_wounded", "pos": "left", "active": true },
-            { "id": "mutsu_normal", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_wounded",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "mutsu_normal",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_quiet"
         },
         {
           "speaker": "陸奥宗光",
           "text": "「ですが、生きていると名乗り出れば、佐幕派の刃だけでなく薩長自身からも疎まれる危険があります。あるいは――このまま『死者』となり、長崎の海から別の手で動かす手もございます」",
           "sprites": [
-            { "id": "ryoma_wounded", "pos": "left", "active": false },
-            { "id": "mutsu_normal", "pos": "right", "active": true }
+            {
+              "id": "ryoma_wounded",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "mutsu_normal",
+              "pos": "right",
+              "active": true
+            }
           ]
         },
         {
@@ -377,40 +540,84 @@
           "speaker": "大久保利通",
           "text": "「……ほう。近江屋で斃れたはずの坂本殿が、よくぞ御無事でお戻りになられた」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "okubo_cold", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "okubo_cold",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_okubo_cold"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「大久保さん、単刀直入に言うき。小御所会議で徳川慶喜公に辞官納地を突きつけるとは何事じゃ！ それでは旧幕府の将兵が暴発し、内戦になる！」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": true },
-            { "id": "okubo_cold", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "okubo_cold",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_rage"
         },
         {
           "speaker": "大久保利通",
           "text": "「……暴発して結構。いや、むしろ我らは徳川に剣を振るわせ、大坂から一掃する大義名分を求めているのです。貴殿の『八策』の理想論は、もはや邪魔でしかない」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "okubo_cold", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "okubo_cold",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_okubo_cold"
         },
         {
           "speaker": "西郷隆盛",
           "text": "「一蔵どん、言葉が過ぎるぞ。……ばってん龍馬どん、大久保の言う通りじゃ。一度大きく血を流さねば、三百年の武士の世は真に終わりゃせん」",
           "sprites": [
-            { "id": "okubo_cold", "pos": "left", "active": false },
-            { "id": "saigo_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "okubo_cold",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "saigo_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_saigo_deep"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「（……これが薩摩の本音か。ならばわしは直接大坂へ下り、慶喜公に暴発を止めさせるしかない！）」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": true },
-            { "id": "saigo_normal", "pos": "right", "active": false }
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "saigo_normal",
+              "pos": "right",
+              "active": false
+            }
           ]
         }
       ],
@@ -434,9 +641,18 @@
           "text": "「……まさかとは思ったが、本当に生きてやがったな、坂本龍馬」",
           "se": "sword_slash",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "hijikata_combat", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "hijikata_combat",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_hijikata_cold"
         },
         {
           "speaker": "",
@@ -446,24 +662,50 @@
           "speaker": "陸奥宗光",
           "text": "「先生、お下がりを！ 奴は新撰組の鬼副長、話の通じる相手ではありません！」",
           "sprites": [
-            { "id": "mutsu_serious", "pos": "left", "active": true },
-            { "id": "hijikata_combat", "pos": "right", "active": false }
-          ]
+            {
+              "id": "mutsu_serious",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "hijikata_combat",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_mutsu_urgent"
         },
         {
           "speaker": "土方歳三",
           "text": "「貴様が将軍家に大政を返上させたせいで、京の治安も、俺たちの忠義の拠り所もすべて崩れた。薩長に利用されるだけの腑抜けめ……ここで斬る！」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "hijikata_combat", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "hijikata_combat",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_hijikata_blade"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「待て、土方さん。あんたらの忠義を笑う気はない。……だが、今ここで俺を斬れば、あんたら新撰組も徳川も、薩長の罠に嵌まって皆殺しにされるぞ！」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": true },
-            { "id": "hijikata_combat", "pos": "right", "active": false }
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "hijikata_combat",
+              "pos": "right",
+              "active": false
+            }
           ]
         },
         {
@@ -502,57 +744,117 @@
           "speaker": "勝海舟",
           "text": "「上様、こいつは近江屋から這い出てきた私の弟子、坂本龍馬でございます。……薩長は江戸でも浪人どもに火付け強盗をさせ、幕府を挑発しておりますぜ」",
           "sprites": [
-            { "id": "katsu_normal", "pos": "left", "active": true },
-            { "id": "keiki_normal", "pos": "right", "active": false }
-          ]
+            {
+              "id": "katsu_normal",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "keiki_normal",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_katsu_smirk"
         },
         {
           "speaker": "徳川慶喜",
           "text": "「坂本か。……城内の会津・桑名の兵は薩摩を討つべしと沸き立っている。わしがどれほど抑えても、このままでは抑えが効かぬ」",
           "sprites": [
-            { "id": "katsu_normal", "pos": "left", "active": false },
-            { "id": "keiki_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "katsu_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "keiki_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_keiki_resolve"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「上様、そこを堪えていただきたいのです！ 今、軍を率いて上京すれば、大久保らの思惑通り『朝敵』の汚名を着せられます！」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": true },
-            { "id": "keiki_normal", "pos": "right", "active": false }
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "keiki_normal",
+              "pos": "right",
+              "active": false
+            }
           ]
         },
         {
           "speaker": "徳川慶喜",
           "text": "「……では、ただ黙って薩長に踏み躙られるのを待てと言うのか。三百年続いた徳川家と、命を懸ける家臣たちにどう顔向けしろと」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "keiki_normal", "pos": "right", "active": true }
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "keiki_normal",
+              "pos": "right",
+              "active": true
+            }
           ]
         },
         {
           "speaker": "坂本龍馬",
           "text": "「朝敵にさえならねば、この龍馬が必ず上様の御席を新政府の議会に確保します。……勝先生、お力を貸してください！」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": true },
-            { "id": "keiki_normal", "pos": "right", "active": false }
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "keiki_normal",
+              "pos": "right",
+              "active": false
+            }
           ]
         },
         {
           "speaker": "勝海舟",
           "text": "「へっ、勝手なことばかり言いやがる。……だが上様、この男の言う通り、ここで一戦交えりゃ喜ぶのは外人どもだけでございますよ」",
           "sprites": [
-            { "id": "katsu_normal", "pos": "left", "active": true },
-            { "id": "keiki_normal", "pos": "right", "active": false }
-          ]
+            {
+              "id": "katsu_normal",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "keiki_normal",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_katsu_smirk"
         },
         {
           "speaker": "徳川慶喜",
           "text": "「……分かった。三日間だけ待とう。その間に薩長から開戦の刃を引かせてみせよ、坂本龍馬」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "keiki_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "keiki_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_keiki_resolve"
         },
         {
           "speaker": "",
@@ -578,49 +880,102 @@
           "speaker": "坂本龍馬",
           "text": "「慶喜公は武装を解き、開城して公議政体へ合流する用意があると書いておる！ もう戦う理由はないはずじゃ、大久保さん！」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": true },
-            { "id": "okubo_normal", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "okubo_normal",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_rage"
         },
         {
           "speaker": "大久保利通",
           "text": "「……甘い、甘すぎるぞ坂本！ 諸侯の寄せ集め議会など、英仏の艦隊が来れば一日で瓦解する。今この国に必要なのは、あらゆる旧弊を焼き払う鉄の統一政権だ」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "okubo_cold", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "okubo_cold",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_okubo_logic"
         },
         {
           "speaker": "大久保利通",
           "text": "「中途半端な妥協で徳川を残せば、十年後に必ず国の足を引っ張る。ここで徹底的に叩き潰すことこそが、百年後の日本を救うのだ！」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "okubo_cold", "pos": "right", "active": true }
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "okubo_cold",
+              "pos": "right",
+              "active": true
+            }
           ]
         },
         {
           "speaker": "西郷隆盛",
           "text": "「……龍馬どん。わしも昔のお前と語り合った日が懐かしか。ばってん一蔵どんの言う通り、誰かが悪鬼となって血を被らねばならん夜もある」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "saigo_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "saigo_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_saigo_sorrow"
         },
         {
           "speaker": "おりょう",
           "text": "「そんなの……あんまりです！ 龍馬さんは、中岡さんの血を見てまで戦を止めに来たのに……！」",
           "sprites": [
-            { "id": "oryo_worried", "pos": "left", "active": true },
-            { "id": "okubo_cold", "pos": "right", "active": false }
-          ]
+            {
+              "id": "oryo_worried",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "okubo_cold",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_oryo_worried"
         },
         {
           "speaker": "大久保利通",
           "text": "「……政治に感傷は要らぬ。さあ坂本、貴殿の言葉で私の覚悟を覆してみせよ」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "okubo_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "okubo_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_okubo_logic"
         },
         {
           "speaker": "",
@@ -658,25 +1013,52 @@
           "speaker": "陸奥宗光",
           "text": "「先生！ 前線の部隊は一触即発です。あと数分で誰かが発砲すれば、戊辰の内戦が幕を開けます！」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "mutsu_serious", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "mutsu_serious",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_mutsu_urgent"
         },
         {
           "speaker": "おりょう",
           "text": "「龍馬さん……あなたはどうなさるおつもりですか。わたくしは、どこまでもお供します」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "oryo_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "oryo_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_oryo_smile"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「……近江屋で慎太郎から預かったこの命、どう使い切るか。今、この場で決めるき」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": true },
-            { "id": "mutsu_serious", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "mutsu_serious",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_resolve"
         },
         {
           "speaker": "",
@@ -698,7 +1080,10 @@
           "label": "土方の新撰組に前線を鎮めさせ、大久保・慶喜・西郷を同じ議席に座らせる",
           "sub": "【真ルート】敵味方の誇りと現実を束ね、無血の立憲議会を創る（要：土方と大久保の理解）",
           "target": "end_05_true",
-          "require_flags": ["gained_hijikata_respect", "understood_okubo"]
+          "require_flags": [
+            "gained_hijikata_respect",
+            "understood_okubo"
+          ]
         }
       ]
     },
@@ -725,17 +1110,35 @@
           "speaker": "陸奥宗光",
           "text": "「……先生。閣議の議案はすべて承認されました。反対を唱える者は、この国に一人もおりません」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "mutsu_serious", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "mutsu_serious",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_mutsu_calm"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「そうか。……陽之助、おりょうは今日、横浜から土佐へ帰ったのか」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": true },
-            { "id": "mutsu_serious", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "mutsu_serious",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_quiet"
         },
         {
           "speaker": "",
@@ -775,17 +1178,35 @@
           "speaker": "おりょう",
           "text": "「龍馬さん！ 朝日が昇ってきますよ。あんなに大きな水平線、初めて見ました！」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "oryo_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "oryo_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_oryo_smile"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「はっはっは！ 狭苦しい島国の喧嘩は連中に任せておけ。わしらの戦場は、あの海の向こうにある世界じゃ！」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": true },
-            { "id": "oryo_normal", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "oryo_normal",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_laugh"
         },
         {
           "speaker": "",
@@ -821,41 +1242,86 @@
           "text": "「動くな！ 旧幕府軍も薩長も、砲門を下ろせ！ ……前将軍・慶喜公の直書により、この街道は俺たち新撰組が預かる！」",
           "se": "armor_march",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "hijikata_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "hijikata_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_hijikata_blade"
         },
         {
           "speaker": "大久保利通",
           "text": "「なっ……！ 貴様、新撰組の土方か！？ 坂本、これが貴様の言った『血を流さぬ手立て』か！」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "okubo_cold", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "okubo_cold",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_okubo_resolve"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「そうだ、大久保さん。あんたが求めた強い近代国家は、内戦で兵と金を使い果たさずとも創れる。――慶喜公も、西郷さんも、土方さんも、みんな同じ日本の宝じゃ！」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": true },
-            { "id": "okubo_cold", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "okubo_cold",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_resolve"
         },
         {
           "speaker": "西郷隆盛",
           "text": "「……はっはっは。見事なもんじゃ、一蔵どん。わしら、龍馬どんの掌の上で踊らされたようじゃな。――全軍、銃を下ろせ！」",
           "sprites": [
-            { "id": "okubo_normal", "pos": "left", "active": false },
-            { "id": "saigo_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "okubo_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "saigo_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_saigo_deep"
         },
         {
           "speaker": "大久保利通",
           "text": "「……くそっ。だが坂本、その代わり、法制と内閣の実務は私が一切の妥協なく引き受けるぞ。甘えは一切許さぬ」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "okubo_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "okubo_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_okubo_resolve"
         },
         {
           "speaker": "",
@@ -885,17 +1351,35 @@
           "speaker": "陸奥宗光",
           "text": "「先生。大久保卿、西郷殿、それに土方局長からも、春の条約改正会議の報告書が届いております」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "mutsu_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "mutsu_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_mutsu_calm"
         },
         {
           "speaker": "おりょう",
           "text": "「まあ、お堅いことばかりで龍馬さんが一番お忙しそうですね」",
           "sprites": [
-            { "id": "ryoma_normal", "pos": "left", "active": false },
-            { "id": "oryo_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_normal",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "oryo_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_oryo_smile"
         },
         {
           "speaker": "",
@@ -906,7 +1390,8 @@
         },
         {
           "speaker": "坂本龍馬",
-          "text": "「見ちょるか、慎太郎。……『口先と紙切れ』で始まった八策は、敵も味方も一つに束ねて、今ほんまにこの国の憲法になったぞ」"
+          "text": "「見ちょるか、慎太郎。……『口先と紙切れ』で始まった八策は、敵も味方も一つに束ねて、今ほんまにこの国の憲法になったぞ」",
+          "voice": "voice_ryoma_quiet"
         },
         {
           "speaker": "おりょう",
@@ -914,7 +1399,8 @@
         },
         {
           "speaker": "坂本龍馬",
-          "text": "「ああ。さあ陸奥、おりょう――落ち着いたら、今度こそ世界中の海を一緒に回ろうぜよ」"
+          "text": "「ああ。さあ陸奥、おりょう――落ち着いたら、今度こそ世界中の海を一緒に回ろうぜよ」",
+          "voice": "voice_ryoma_laugh"
         },
         {
           "speaker": "",
@@ -946,41 +1432,85 @@
           "speaker": "トーマス・グラバー",
           "text": "「おや、死んだはずのミスター・サカモトがここにいるとはね。……それで、これからはどう動くつもりだい、サカモト……いや、サイタニさん？」",
           "sprites": [
-            { "id": "ryoma_merchant", "pos": "left", "active": false },
-            { "id": "glover_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_merchant",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "glover_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_glover_calm"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「『才谷梅太郎』じゃ。……死んだ人間は誰にも暗殺できんき。これからは武器と蒸気船と金脈のすべてを、このわしが裏から握る」",
           "se": "pocket_watch",
           "sprites": [
-            { "id": "ryoma_merchant", "pos": "left", "active": true },
-            { "id": "glover_normal", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_merchant",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "glover_normal",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_resolve"
         },
         {
           "speaker": "陸奥宗光",
           "text": "「大久保も西郷も、龍馬が死んだと信じて全面戦争へ突き進んでいます。我々が商館を抑えれば、新政府の首根っこすら掴めますな」",
           "sprites": [
-            { "id": "ryoma_merchant", "pos": "left", "active": false },
-            { "id": "mutsu_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_merchant",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "mutsu_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_mutsu_calm"
         },
         {
           "speaker": "おりょう",
           "text": "「……龍馬さん。お命が助かったのは嬉しいけれど、その冷たい目の奥を見ていると、少し怖くなります……」",
           "sprites": [
-            { "id": "ryoma_merchant", "pos": "left", "active": false },
-            { "id": "oryo_worried", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_merchant",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "oryo_worried",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_oryo_worried"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「心配するな、おりょう。理想を語るだけでは慎太郎を守れんかった。今度はもっと冷徹に、この国を動かしてやるき」",
           "sprites": [
-            { "id": "ryoma_merchant", "pos": "left", "active": true },
-            { "id": "oryo_worried", "pos": "right", "active": false }
+            {
+              "id": "ryoma_merchant",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "oryo_worried",
+              "pos": "right",
+              "active": false
+            }
           ]
         },
         {
@@ -1007,18 +1537,36 @@
           "speaker": "陸奥宗光",
           "text": "「先生、あれは旧幕府海軍の密使と……護衛に付いているのは、新撰組の土方歳三ではありませんか！」",
           "sprites": [
-            { "id": "ryoma_ronin", "pos": "left", "active": false },
-            { "id": "mutsu_serious", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_ronin",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "mutsu_serious",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_mutsu_urgent"
         },
         {
           "speaker": "土方歳三",
           "text": "「チッ、薩摩の犬どもが嗅ぎつけやがったか……！ 使者殿、海側の小舟まで下がれ！」",
           "se": "sword_slash",
           "sprites": [
-            { "id": "ryoma_ronin", "pos": "left", "active": false },
-            { "id": "hijikata_combat", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_ronin",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "hijikata_combat",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_hijikata_cold"
         },
         {
           "speaker": "",
@@ -1028,8 +1576,16 @@
           "speaker": "陸奥宗光",
           "text": "「ここで手を出せば、才谷梅太郎の正体が薩摩に割れるかもしれません。いかがなさいますか」",
           "sprites": [
-            { "id": "ryoma_ronin", "pos": "left", "active": false },
-            { "id": "mutsu_serious", "pos": "right", "active": true }
+            {
+              "id": "ryoma_ronin",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "mutsu_serious",
+              "pos": "right",
+              "active": true
+            }
           ]
         },
         {
@@ -1069,33 +1625,68 @@
           "text": "「先生、薩長軍へのライフル銃と輸送船の手配が完了しました。一方で旧幕側への米の融通も倍額で契約済みです」",
           "se": "abacus_coins",
           "sprites": [
-            { "id": "ryoma_merchant", "pos": "left", "active": false },
-            { "id": "mutsu_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_merchant",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "mutsu_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_mutsu_calm"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「うむ。戦が長引けば長引くほど、薩長も幕府もわしの船と金に頭を下げるしかなくなる。……まるで、日本中を掌で転がしちょるようじゃな」",
           "sprites": [
-            { "id": "ryoma_merchant", "pos": "left", "active": true },
-            { "id": "mutsu_normal", "pos": "right", "active": false }
+            {
+              "id": "ryoma_merchant",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "mutsu_normal",
+              "pos": "right",
+              "active": false
+            }
           ]
         },
         {
           "speaker": "おりょう",
           "text": "「龍馬さん……もうおやめになってください！ あんたは人の命を金に換えるために近江屋を生き延びたのですか！？」",
           "sprites": [
-            { "id": "ryoma_merchant", "pos": "left", "active": false },
-            { "id": "oryo_worried", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_merchant",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "oryo_worried",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_oryo_worried"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「……綺麗事だけで国が守れるなら、慎太郎は死なんかったぜよ、おりょう」",
           "sprites": [
-            { "id": "ryoma_merchant", "pos": "left", "active": true },
-            { "id": "oryo_worried", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_merchant",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "oryo_worried",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_quiet"
         },
         {
           "speaker": "",
@@ -1125,32 +1716,66 @@
           "speaker": "陸奥宗光",
           "text": "「先生、新政府は旧幕臣の助命を反故にし、大久保卿の主導で徹底した薩長藩閥の専制体制を敷き始めています。……我々の商社にさえ規制を掛けてきました」",
           "sprites": [
-            { "id": "ryoma_ronin", "pos": "left", "active": false },
-            { "id": "mutsu_serious", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_ronin",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "mutsu_serious",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_mutsu_calm"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「ふん。幕府を倒して、結局やることは徳川と同じ専制か。……大久保め、血を流した挙げ句に自分の首を絞めおるわ」",
           "sprites": [
-            { "id": "ryoma_ronin", "pos": "left", "active": true },
-            { "id": "mutsu_serious", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_ronin",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "mutsu_serious",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_rage"
         },
         {
           "speaker": "陸奥宗光",
           "text": "「だからこそ、我々『才谷商会』が政府の外交と軍需を一手に握り、裏から牙を抜くのです。……まさか今さら、敗軍の将に同情なさるおつもりでは？」",
           "sprites": [
-            { "id": "ryoma_ronin", "pos": "left", "active": false },
-            { "id": "mutsu_serious", "pos": "right", "active": true }
+            {
+              "id": "ryoma_ronin",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "mutsu_serious",
+              "pos": "right",
+              "active": true
+            }
           ]
         },
         {
           "speaker": "坂本龍馬",
           "text": "「……いや。だが、この箱館で命を燃やし尽くそうとしている奴らの顔を見ると、胸の奥が疼くのも事実じゃ」",
           "sprites": [
-            { "id": "ryoma_ronin", "pos": "left", "active": true },
-            { "id": "mutsu_serious", "pos": "right", "active": false }
+            {
+              "id": "ryoma_ronin",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "mutsu_serious",
+              "pos": "right",
+              "active": false
+            }
           ]
         },
         {
@@ -1171,18 +1796,36 @@
           "text": "「……長崎の大浦の波止場では世話になったな。あの背格好と拳銃の癖……あんた、本当は誰だか見当はついてるぜ、海商の旦那」",
           "require_flag": "shadow_aided_hijikata",
           "sprites": [
-            { "id": "ryoma_ronin", "pos": "left", "active": false },
-            { "id": "hijikata_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_ronin",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "hijikata_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_hijikata_respect"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「……あんたも無茶をするのう、土方さん。もうすぐ政府の甲鉄艦が来る。……死に急ぐなよ」",
           "require_flag": "shadow_aided_hijikata",
           "sprites": [
-            { "id": "ryoma_ronin", "pos": "left", "active": true },
-            { "id": "hijikata_normal", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_ronin",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "hijikata_normal",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_quiet"
         },
         {
           "speaker": "",
@@ -1210,9 +1853,18 @@
           "speaker": "坂本龍馬",
           "text": "「……このまま影の海商として生き続けるか。それとも、もう一度『坂本龍馬』を名乗ってあの砦へ飛び込むか」",
           "sprites": [
-            { "id": "ryoma_ronin", "pos": "left", "active": true },
-            { "id": "mutsu_serious", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_ronin",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "mutsu_serious",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_quiet"
         }
       ],
       "choices": [
@@ -1247,17 +1899,35 @@
           "speaker": "陸奥宗光",
           "text": "「旦那様。東京の大久保卿より急使が参っております。『次の鉄道敷設と艦隊増強のため、才谷商会よりさらなる外債の仲介を願いたい』とのことです」",
           "sprites": [
-            { "id": "ryoma_merchant", "pos": "left", "active": false },
-            { "id": "mutsu_normal", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_merchant",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "mutsu_normal",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_mutsu_calm"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「ふっ、政府の連中は自分たちが天下を取ったつもりで、金も船も俺の掌の上か。――伝えてやれ、海運の利権をすべて寄越すなら融通してやろう、とな」",
           "sprites": [
-            { "id": "ryoma_merchant", "pos": "left", "active": true },
-            { "id": "mutsu_normal", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_merchant",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "mutsu_normal",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_quiet"
         },
         {
           "speaker": "",
@@ -1294,17 +1964,35 @@
           "speaker": "土方歳三",
           "text": "「馬鹿野郎……！ てめえは海の上で生き残っていればよかったものを、わざわざ負け戦に首を突っ込みやがって！」",
           "sprites": [
-            { "id": "ryoma_wounded", "pos": "left", "active": false },
-            { "id": "hijikata_combat", "pos": "right", "active": true }
-          ]
+            {
+              "id": "ryoma_wounded",
+              "pos": "left",
+              "active": false
+            },
+            {
+              "id": "hijikata_combat",
+              "pos": "right",
+              "active": true
+            }
+          ],
+          "voice": "voice_hijikata_blade"
         },
         {
           "speaker": "坂本龍馬",
           "text": "「はっはっは！ 勝てる戦ばかり探すのが嫌になったき！ ……土方さん、ここを抜けたら一杯奢ってくれや！」",
           "sprites": [
-            { "id": "ryoma_wounded", "pos": "left", "active": true },
-            { "id": "hijikata_combat", "pos": "right", "active": false }
-          ]
+            {
+              "id": "ryoma_wounded",
+              "pos": "left",
+              "active": true
+            },
+            {
+              "id": "hijikata_combat",
+              "pos": "right",
+              "active": false
+            }
+          ],
+          "voice": "voice_ryoma_laugh"
         },
         {
           "speaker": "",
